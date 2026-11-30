@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dvidew40e78hq" path="res://tile/plot1.png" id="7_pkg7o"]
 [ext_resource type="PackedScene" uid="uid://btsly4a5t82v5" path="res://store/Store.tscn" id="8_gbfbk"]
 [ext_resource type="Script" uid="uid://3lmyw1yxbnms" path="res://store/market/market.gd" id="9_26xuy"]
+[ext_resource type="Texture2D" uid="uid://b1p2ia8y43im4" path="res://Uis/world_ui/branch_canop_door.png" id="9_wjb0r"]
 [ext_resource type="Script" uid="uid://dnbaohyxgy56c" path="res://seeds/seed_data.gd" id="10_bc84e"]
 [ext_resource type="PackedScene" uid="uid://cgkfwvms8t2ld" path="res://playerstats/CharStats.tscn" id="10_wse8f"]
 [ext_resource type="Script" uid="uid://bwu78kb5050cm" path="res://options/inventory.gd" id="11_k3n1d"]
@@ -68,6 +69,9 @@ tile_size = Vector2i(141, 110)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_wse8f")
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ufryg"]
+radius = 211.84251
+
 [node name="World" type="Node2D" unique_id=2018735311]
 script = ExtResource("1_dwbse")
 
@@ -85,8 +89,7 @@ texture = ExtResource("3_wukud")
 [node name="Branch" type="Node" parent="." unique_id=428512993]
 
 [node name="Sprite2D2" type="Sprite2D" parent="Branch" unique_id=1847693206]
-position = Vector2(210.0001, -661.00006)
-scale = Vector2(1.0633972, 1.1004251)
+position = Vector2(158.0001, -637.00006)
 texture = ExtResource("5_wjb0r")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Branch" unique_id=1780572815]
@@ -128,14 +131,29 @@ tile_set = SubResource("TileSet_ic0uy")
 [node name="Crops" type="Node2D" parent="Branch" unique_id=865307741]
 unique_name_in_owner = true
 
+[node name="Beehive" type="Node" parent="." unique_id=2016855396]
+
+[node name="Sprite2D" type="Sprite2D" parent="Beehive" unique_id=1001351919]
+position = Vector2(187, -648)
+scale = Vector2(1.0367507, 1.0495777)
+texture = ExtResource("9_wjb0r")
+
+[node name="Area2D" type="Area2D" parent="Beehive" unique_id=999648951]
+position = Vector2(142, -639)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Beehive/Area2D" unique_id=261879574]
+position = Vector2(-630, 192.00002)
+scale = Vector2(0.5762345, 0.5538005)
+shape = SubResource("CircleShape2D_ufryg")
+
 [node name="Player" parent="." unique_id=1510979019 instance=ExtResource("2_fj7yv")]
 z_index = 1
-position = Vector2(-501.99994, -286)
+position = Vector2(-846, -325.99997)
 scale = Vector2(0.13, 0.13)
 
 [node name="AnimatedSprite2D" parent="Player" index="0" unique_id=371826594]
-position = Vector2(-7.91626, -369.2649)
-scale = Vector2(1.1088511, 1.1088511)
+position = Vector2(-7.692777, -700.0001)
+scale = Vector2(1.5, 1.5)
 frame_progress = 0.5798014
 
 [node name="PromptLabel" type="Label" parent="." unique_id=217243809]
@@ -247,9 +265,8 @@ script = ExtResource("11_k3n1d")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 17.0
+offset_left = -1.0
 offset_top = 2.0
-offset_right = 18.0
 offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
