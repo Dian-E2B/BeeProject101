@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bf26gf16c3m5a"]
+
+[ext_resource type="Texture2D" uid="uid://cu1jf68migyii" path="res://beehive/beehive_interior.jpg" id="1_qftov"]
+[ext_resource type="Script" path="res://beehive/hive_interior.gd" id="2_hive"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=2117897582]
+script = ExtResource("2_hive")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1399662497]
+position = Vector2(231, 390)
+texture = ExtResource("1_qftov")

@@ -24,6 +24,8 @@
 [ext_resource type="Resource" uid="uid://cytaryhxm2emj" path="res://seeds/mythical.tres" id="16_4h6ng"]
 [ext_resource type="Texture2D" uid="uid://ckkvcsgctfxjb" path="res://seeds/Shop_UI.jpeg.png" id="17_o3ebs"]
 [ext_resource type="PackedScene" uid="uid://b70l6gry658ps" path="res://seed_list.tscn" id="21_bc84e"]
+[ext_resource type="Script" uid="uid://bjgm8jx0ol0g1" path="res://beehive/hive.gd" id="22_hive"]
+[ext_resource type="PackedScene" uid="uid://bf26gf16c3m5a" path="res://beehive/hive_interior.tscn" id="23_hive"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pkg7o"]
 texture = ExtResource("1_fj7yv")
@@ -69,8 +71,8 @@ tile_size = Vector2i(141, 110)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_wse8f")
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ufryg"]
-radius = 211.84251
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hive"]
+size = Vector2(160, 120)
 
 [node name="World" type="Node2D" unique_id=2018735311]
 script = ExtResource("1_dwbse")
@@ -139,12 +141,21 @@ scale = Vector2(1.0367507, 1.0495777)
 texture = ExtResource("9_wjb0r")
 
 [node name="Area2D" type="Area2D" parent="Beehive" unique_id=999648951]
-position = Vector2(142, -639)
+position = Vector2(-530, -440)
+script = ExtResource("22_hive")
+
+[node name="Prompt" type="Label" parent="Beehive/Area2D" unique_id=1785539611]
+offset_left = 4.0
+offset_top = -125.0
+offset_right = 78.0
+offset_bottom = -99.0
+theme_override_font_sizes/font_size = 18
+text = "Enter [E]"
+horizontal_alignment = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Beehive/Area2D" unique_id=261879574]
-position = Vector2(-630, 192.00002)
-scale = Vector2(0.5762345, 0.5538005)
-shape = SubResource("CircleShape2D_ufryg")
+position = Vector2(39, -20)
+shape = SubResource("RectangleShape2D_hive")
 
 [node name="Player" parent="." unique_id=1510979019 instance=ExtResource("2_fj7yv")]
 z_index = 1
@@ -245,6 +256,8 @@ offset_left = 26.0
 offset_top = 43.0
 offset_right = 130.0
 offset_bottom = 136.0
+
+[node name="HiveInterior" parent="." unique_id=1573067175 instance=ExtResource("23_hive")]
 
 [node name="CharStats" parent="." unique_id=1970819950 instance=ExtResource("10_wse8f")]
 

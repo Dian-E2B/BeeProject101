@@ -10,6 +10,8 @@ const CROP_SCENE := preload("res://crops/Crops.tscn")
 @onready var market = $Market
 @onready var char_stats: CanvasLayer = $CharStats
 @onready var inventory: CanvasLayer = $Inventory
+@onready var hive = $Beehive/Area2D
+@onready var hive_interior = $HiveInterior
 
 
 var honey := 5000
@@ -67,6 +69,8 @@ func _ready() -> void:
 
 	store.interacted.connect(_open_market)
 	store.player_left.connect(_close_market_if_open)
+	hive.interacted.connect(_open_hive_interior)
+	hive_interior.closed.connect(func(): player.set_physics_process(true))
 	market.sell_requested.connect(_sell_all)
 	market.buy_requested.connect(_buy_seed)
 	market.closed.connect(func(): player.set_physics_process(true))
@@ -275,6 +279,10 @@ func _show_prompt(cell: Vector2i, text: String) -> void:
 func _open_market() -> void:
 	_refresh_market()
 	market.open()
+
+func _open_hive_interior() -> void:
+	hive_interior.open()
+	player.set_physics_process(false)
 
 func _close_market_if_open() -> void:
 	if market.visible:
