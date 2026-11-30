@@ -25,7 +25,6 @@
 [ext_resource type="Texture2D" uid="uid://ckkvcsgctfxjb" path="res://seeds/Shop_UI.jpeg.png" id="17_o3ebs"]
 [ext_resource type="PackedScene" uid="uid://b70l6gry658ps" path="res://seed_list.tscn" id="21_bc84e"]
 [ext_resource type="Script" uid="uid://bjgm8jx0ol0g1" path="res://beehive/hive.gd" id="22_hive"]
-[ext_resource type="PackedScene" uid="uid://bf26gf16c3m5a" path="res://beehive/hive_interior.tscn" id="23_hive"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pkg7o"]
 texture = ExtResource("1_fj7yv")
@@ -157,15 +156,10 @@ horizontal_alignment = 1
 position = Vector2(39, -20)
 shape = SubResource("RectangleShape2D_hive")
 
-[node name="Player" parent="." unique_id=1510979019 instance=ExtResource("2_fj7yv")]
-z_index = 1
-position = Vector2(-846, -325.99997)
-scale = Vector2(0.13, 0.13)
-
-[node name="AnimatedSprite2D" parent="Player" index="0" unique_id=371826594]
-position = Vector2(-7.692777, -700.0001)
-scale = Vector2(1.5, 1.5)
-frame_progress = 0.5798014
+[node name="Player" parent="Beehive" unique_id=1510979019 instance=ExtResource("2_fj7yv")]
+unique_name_in_owner = true
+position = Vector2(-848, -337)
+scale = Vector2(0.4, 0.4)
 
 [node name="PromptLabel" type="Label" parent="." unique_id=217243809]
 offset_right = 64.0
@@ -257,7 +251,18 @@ offset_top = 43.0
 offset_right = 130.0
 offset_bottom = 136.0
 
-[node name="HiveInterior" parent="." unique_id=1573067175 instance=ExtResource("23_hive")]
+[node name="FadeLayer" type="CanvasLayer" parent="." unique_id=2089123841]
+layer = 10
+
+[node name="ColorRect" type="ColorRect" parent="FadeLayer" unique_id=4379193]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [node name="CharStats" parent="." unique_id=1970819950 instance=ExtResource("10_wse8f")]
 
@@ -308,6 +313,6 @@ horizontal_scroll_mode = 0
 unique_name_in_owner = true
 layout_mode = 2
 
-[editable path="Player"]
+[editable path="Beehive/Player"]
 [editable path="Store"]
 [editable path="CharStats"]

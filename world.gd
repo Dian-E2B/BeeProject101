@@ -2,7 +2,7 @@ extends Node2D
 
 const CROP_SCENE := preload("res://crops/Crops.tscn")
 @onready var plots: TileMapLayer = %Plots
-@onready var player: CharacterBody2D = $Player
+@onready var player: CharacterBody2D = %Player
 @onready var prompt: Label = $PromptLabel
 @onready var crops: Node2D = %Crops
 
@@ -11,8 +11,8 @@ const CROP_SCENE := preload("res://crops/Crops.tscn")
 @onready var char_stats: CanvasLayer = $CharStats
 @onready var inventory: CanvasLayer = $Inventory
 @onready var hive = $Beehive/Area2D
-@onready var hive_interior = $HiveInterior
 
+var is_transitioning := false
 
 var honey := 5000
 var nectar_total := 0
@@ -69,8 +69,7 @@ func _ready() -> void:
 
 	store.interacted.connect(_open_market)
 	store.player_left.connect(_close_market_if_open)
-	hive.interacted.connect(_open_hive_interior)
-	hive_interior.closed.connect(func(): player.set_physics_process(true))
+	hive.interacted.connect(_enter_hive)
 	market.sell_requested.connect(_sell_all)
 	market.buy_requested.connect(_buy_seed)
 	market.closed.connect(func(): player.set_physics_process(true))
@@ -78,6 +77,14 @@ func _ready() -> void:
 	$MoveUi.dev_reset_requested.connect(_reset_dev_data)
 	inventory.seed_selected.connect(_on_inventory_seed_selected)
 	child_entered_tree.connect(_on_child_added)
+
+	# Fade in when returning or loading world
+	var fade_rect = $FadeLayer/ColorRect if has_node("FadeLayer/ColorRect") else null
+	if fade_rect:
+		fade_rect.modulate.a = 1.0
+		fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var tween = create_tween()
+		tween.tween_property(fade_rect, "modulate:a", 0.0, 0.3)
 
 func _on_server_data_loaded(data: Dictionary) -> void:
 	print("[World] Syncing state from server data: ", data)
@@ -280,9 +287,20 @@ func _open_market() -> void:
 	_refresh_market()
 	market.open()
 
-func _open_hive_interior() -> void:
-	hive_interior.open()
-	player.set_physics_process(false)
+func _enter_hive() -> void:
+	if is_transitioning:
+		return
+	is_transitioning = true
+	save_to_server()
+
+	var fade_rect = $FadeLayer/ColorRect if has_node("FadeLayer/ColorRect") else null
+	if fade_rect:
+		fade_rect.mouse_filter = Control.MOUSE_FILTER_STOP
+		var tween = create_tween()
+		tween.tween_property(fade_rect, "modulate:a", 1.0, 0.3)
+		await tween.finished
+
+	get_tree().change_scene_to_file("res://beehive/hive_interior.tscn")
 
 func _close_market_if_open() -> void:
 	if market.visible:
