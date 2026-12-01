@@ -5,6 +5,18 @@ const FACING_DEADZONE := 0.2
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
+# Tweak these numbers until idle and walk look the same size
+const ANIM_SCALES := {
+	"idle": Vector2(1.005,1.518),
+	"walk": Vector2(0.983, 1.356),
+}
+
+# Optional: shift the sprite if the feet jump when switching
+const ANIM_OFFSETS := {
+	#"idle": Vector2(0, 0),
+	#"walk": Vector2(0, 0),
+}
+
 var is_walking := false
 
 func _ready() -> void:
@@ -30,9 +42,9 @@ func _physics_process(_delta: float) -> void:
 	# Keep the current facing when the touch joystick is close to vertical.
 	# Small thumb movements there can otherwise flip the bee every frame.
 	if direction.x < -FACING_DEADZONE:
-		sprite.flip_h = false
-	elif direction.x > FACING_DEADZONE:
 		sprite.flip_h = true
+	elif direction.x > FACING_DEADZONE:
+		sprite.flip_h = false
 
 	# Walking animation
 	if direction.length() > 0.0:
@@ -42,11 +54,19 @@ func _physics_process(_delta: float) -> void:
 		if is_walking:
 			_stop_walk()
 
+func _play_anim(anim_name: String) -> void:
+	sprite.scale = ANIM_SCALES.get(anim_name, Vector2.ONE)
+	sprite.offset = ANIM_OFFSETS.get(anim_name, Vector2.ZERO)
+	sprite.play(anim_name)
+
 func _start_walk() -> void:
 	is_walking = true
-	sprite.play("walk")
+	_play_anim("walk")
 
 func _stop_walk() -> void:
 	is_walking = false
-	sprite.stop()
-	sprite.frame = 0
+	if sprite.sprite_frames and sprite.sprite_frames.has_animation("idle"):
+		_play_anim("idle")
+	else:
+		sprite.stop()
+		sprite.frame = 0
