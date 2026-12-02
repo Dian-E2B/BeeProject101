@@ -7,7 +7,7 @@ signal closed
 @onready var sell_button: Button = %SellButton
 @onready var close_button: Button = %CloseButton
 @onready var info_label: Label = %Info
-const SEED_SLOT:= preload("res://seeds/SeedSlot.tscn")
+const SEED_SLOT:= preload("res://scenes/SeedSlot.tscn")
 @onready var seed_box: GridContainer = %SeedBox
 
 func _ready() -> void:
@@ -29,3 +29,4 @@ func close() -> void:
 
 func update_info(crops_held: int, crops_value: int, planting: String) -> void:
 	info_label.text = "Crops: %d\nValue: %d\nPlanting: %s" % [crops_held, crops_value, planting]
+	sell_button.visible = crops_held > 0

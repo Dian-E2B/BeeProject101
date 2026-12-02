@@ -1,40 +1,40 @@
 [gd_scene format=4 uid="uid://53m3wgnapd5q"]
 
-[ext_resource type="Script" uid="uid://d8ag2yjkco2h" path="res://world.gd" id="1_dwbse"]
-[ext_resource type="Texture2D" uid="uid://b5u11hwmdahvf" path="res://tile/stone_W.png" id="1_fj7yv"]
-[ext_resource type="PackedScene" uid="uid://cmfaaylcg7mmf" path="res://player/Player.tscn" id="2_fj7yv"]
-[ext_resource type="Texture2D" uid="uid://6pmkqcqs13k5" path="res://tile/grass1.1.png" id="3_aqk2v"]
-[ext_resource type="Texture2D" uid="uid://bw0em2mhg57xy" path="res://Uis/world_ui/canopy_background.png" id="3_wukud"]
-[ext_resource type="Texture2D" uid="uid://b1t1hu1llifi7" path="res://tile/Fence2.png" id="4_036b0"]
-[ext_resource type="PackedScene" uid="uid://b65kar3jscu2d" path="res://Uis/MoveUI.tscn" id="4_aqk2v"]
-[ext_resource type="Texture2D" uid="uid://cv2r2jam7xjv8" path="res://Uis/world_ui/branch_canop2.png" id="5_wjb0r"]
-[ext_resource type="Texture2D" uid="uid://dvidew40e78hq" path="res://tile/plot1.png" id="7_pkg7o"]
-[ext_resource type="PackedScene" uid="uid://btsly4a5t82v5" path="res://store/Store.tscn" id="8_gbfbk"]
-[ext_resource type="Script" uid="uid://3lmyw1yxbnms" path="res://store/market/market.gd" id="9_26xuy"]
-[ext_resource type="Texture2D" uid="uid://b1p2ia8y43im4" path="res://Uis/world_ui/branch_canop_door.png" id="9_wjb0r"]
-[ext_resource type="Script" uid="uid://dnbaohyxgy56c" path="res://seeds/seed_data.gd" id="10_bc84e"]
-[ext_resource type="PackedScene" uid="uid://cgkfwvms8t2ld" path="res://playerstats/CharStats.tscn" id="10_wse8f"]
-[ext_resource type="Script" uid="uid://bwu78kb5050cm" path="res://options/inventory.gd" id="11_k3n1d"]
-[ext_resource type="Resource" uid="uid://cacr7w7hqf4wu" path="res://seeds/common.tres" id="11_wukud"]
-[ext_resource type="Texture2D" uid="uid://cva81cpaxwk3i" path="res://options/inventory_ui.png" id="12_2o6r5"]
-[ext_resource type="Resource" uid="uid://xkrw438wwvfd" path="res://seeds/uncommon.tres" id="12_il2jm"]
-[ext_resource type="Resource" uid="uid://c8562xiyisa3i" path="res://seeds/rare.tres" id="13_wjb0r"]
-[ext_resource type="Resource" uid="uid://c56jxfom0vkp1" path="res://seeds/epic.tres" id="14_mc2jv"]
-[ext_resource type="Resource" uid="uid://dgtekx4eqy8d1" path="res://seeds/legendary.tres" id="15_bo7i5"]
-[ext_resource type="Resource" uid="uid://cytaryhxm2emj" path="res://seeds/mythical.tres" id="16_4h6ng"]
-[ext_resource type="Texture2D" uid="uid://ckkvcsgctfxjb" path="res://seeds/Shop_UI.jpeg.png" id="17_o3ebs"]
-[ext_resource type="PackedScene" uid="uid://b70l6gry658ps" path="res://seed_list.tscn" id="21_bc84e"]
-[ext_resource type="Script" uid="uid://bjgm8jx0ol0g1" path="res://beehive/hive.gd" id="22_hive"]
+[ext_resource type="Script" uid="uid://d8ag2yjkco2h" path="res://world.gd" id="1_xgqkh"]
+[ext_resource type="PackedScene" uid="uid://b65kar3jscu2d" path="res://scenes/MoveUI.tscn" id="2_munwf"]
+[ext_resource type="Texture2D" uid="uid://bw0em2mhg57xy" path="res://Uis/world_ui/canopy_background.png" id="3_ts3gi"]
+[ext_resource type="Texture2D" uid="uid://cv2r2jam7xjv8" path="res://Uis/world_ui/branch_canop2.png" id="4_0nbtd"]
+[ext_resource type="Texture2D" uid="uid://b5u11hwmdahvf" path="res://tile/stone_W.png" id="5_37qwj"]
+[ext_resource type="Texture2D" uid="uid://6pmkqcqs13k5" path="res://tile/grass1.1.png" id="6_navra"]
+[ext_resource type="Texture2D" uid="uid://b1t1hu1llifi7" path="res://tile/Fence2.png" id="7_luhhm"]
+[ext_resource type="Texture2D" uid="uid://dvidew40e78hq" path="res://tile/plot1.png" id="8_fh13f"]
+[ext_resource type="Texture2D" uid="uid://b1p2ia8y43im4" path="res://Uis/world_ui/branch_canop_door.png" id="9_rup4s"]
+[ext_resource type="Script" uid="uid://bjgm8jx0ol0g1" path="res://beehive/hive.gd" id="10_4kbfs"]
+[ext_resource type="PackedScene" uid="uid://cmfaaylcg7mmf" path="res://scenes/Player.tscn" id="11_f17e3"]
+[ext_resource type="PackedScene" uid="uid://btsly4a5t82v5" path="res://scenes/Store.tscn" id="12_x2olw"]
+[ext_resource type="Script" uid="uid://3lmyw1yxbnms" path="res://store/market/market.gd" id="13_817gm"]
+[ext_resource type="Script" uid="uid://dnbaohyxgy56c" path="res://seeds/seed_data.gd" id="14_ggc52"]
+[ext_resource type="Resource" uid="uid://cacr7w7hqf4wu" path="res://seeds/common.tres" id="15_l8ah6"]
+[ext_resource type="Resource" uid="uid://xkrw438wwvfd" path="res://seeds/uncommon.tres" id="16_e75v4"]
+[ext_resource type="Resource" uid="uid://c8562xiyisa3i" path="res://seeds/rare.tres" id="17_8u370"]
+[ext_resource type="Resource" uid="uid://c56jxfom0vkp1" path="res://seeds/epic.tres" id="18_rga7q"]
+[ext_resource type="Resource" uid="uid://dgtekx4eqy8d1" path="res://seeds/legendary.tres" id="19_6oujy"]
+[ext_resource type="Resource" uid="uid://cytaryhxm2emj" path="res://seeds/mythical.tres" id="20_hi6a0"]
+[ext_resource type="Texture2D" uid="uid://ckkvcsgctfxjb" path="res://seeds/Shop_UI.jpeg.png" id="21_eo1xk"]
+[ext_resource type="PackedScene" uid="uid://cgkfwvms8t2ld" path="res://scenes/CharStats.tscn" id="22_18clu"]
+[ext_resource type="Script" uid="uid://bwu78kb5050cm" path="res://options/inventory.gd" id="23_4wdv8"]
+[ext_resource type="Texture2D" uid="uid://cva81cpaxwk3i" path="res://options/inventory_ui.png" id="24_d46x8"]
+[ext_resource type="PackedScene" uid="uid://b70l6gry658ps" path="res://scenes/seed_list.tscn" id="25_3l05q"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pkg7o"]
-texture = ExtResource("1_fj7yv")
+texture = ExtResource("5_37qwj")
 texture_region_size = Vector2i(256, 512)
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, 172)
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -64, -128, 0, -8.800003, 59.6, 0, 64, 128, 0)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gbfbk"]
-texture = ExtResource("3_aqk2v")
+texture = ExtResource("6_navra")
 texture_region_size = Vector2i(256, 512)
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, 172)
@@ -46,7 +46,7 @@ sources/6 = SubResource("TileSetAtlasSource_pkg7o")
 sources/8 = SubResource("TileSetAtlasSource_gbfbk")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ioo17"]
-texture = ExtResource("4_036b0")
+texture = ExtResource("7_luhhm")
 texture_region_size = Vector2i(256, 256)
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, 42)
@@ -58,7 +58,7 @@ physics_layer_0/collision_layer = 1
 sources/5 = SubResource("TileSetAtlasSource_ioo17")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wse8f"]
-texture = ExtResource("7_pkg7o")
+texture = ExtResource("8_fh13f")
 texture_region_size = Vector2i(256, 256)
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, 41)
@@ -74,9 +74,9 @@ sources/0 = SubResource("TileSetAtlasSource_wse8f")
 size = Vector2(160, 120)
 
 [node name="World" type="Node2D" unique_id=2018735311]
-script = ExtResource("1_dwbse")
+script = ExtResource("1_xgqkh")
 
-[node name="MoveUi" parent="." unique_id=1756824548 instance=ExtResource("4_aqk2v")]
+[node name="MoveUi" parent="." unique_id=1756824548 instance=ExtResource("2_munwf")]
 
 [node name="Background" type="Parallax2D" parent="." unique_id=1176122889]
 scroll_scale = Vector2(0.3, 0.3)
@@ -85,13 +85,13 @@ repeat_size = Vector2(1508, 1260)
 [node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=511893546]
 position = Vector2(-91, 220.00003)
 scale = Vector2(0.9027064, 1.3390118)
-texture = ExtResource("3_wukud")
+texture = ExtResource("3_ts3gi")
 
 [node name="Branch" type="Node" parent="." unique_id=428512993]
 
 [node name="Sprite2D2" type="Sprite2D" parent="Branch" unique_id=1847693206]
 position = Vector2(158.0001, -637.00006)
-texture = ExtResource("5_wjb0r")
+texture = ExtResource("4_0nbtd")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Branch" unique_id=1780572815]
 
@@ -137,11 +137,11 @@ unique_name_in_owner = true
 [node name="Sprite2D" type="Sprite2D" parent="Beehive" unique_id=1001351919]
 position = Vector2(187, -648)
 scale = Vector2(1.0367507, 1.0495777)
-texture = ExtResource("9_wjb0r")
+texture = ExtResource("9_rup4s")
 
 [node name="Area2D" type="Area2D" parent="Beehive" unique_id=999648951]
 position = Vector2(-530, -440)
-script = ExtResource("22_hive")
+script = ExtResource("10_4kbfs")
 
 [node name="Prompt" type="Label" parent="Beehive/Area2D" unique_id=1785539611]
 offset_left = 4.0
@@ -156,7 +156,7 @@ horizontal_alignment = 1
 position = Vector2(39, -20)
 shape = SubResource("RectangleShape2D_hive")
 
-[node name="Player" parent="Beehive" unique_id=1510979019 instance=ExtResource("2_fj7yv")]
+[node name="Player" parent="Beehive" unique_id=1510979019 instance=ExtResource("11_f17e3")]
 unique_name_in_owner = true
 position = Vector2(-848, -337)
 scale = Vector2(0.4, 0.4)
@@ -166,7 +166,7 @@ offset_right = 64.0
 offset_bottom = 23.0
 text = "Plant [E]"
 
-[node name="Store" parent="." unique_id=135781501 instance=ExtResource("8_gbfbk")]
+[node name="Store" parent="." unique_id=135781501 instance=ExtResource("12_x2olw")]
 position = Vector2(147.00002, -228.00002)
 rotation = -0.004366609
 scale = Vector2(7.4036717, 7.1392856)
@@ -184,8 +184,8 @@ visible = true
 position = Vector2(6.088032, -2.3536425)
 
 [node name="Market" type="CanvasLayer" parent="." unique_id=152536498]
-script = ExtResource("9_26xuy")
-seed_list = Array[ExtResource("10_bc84e")]([ExtResource("11_wukud"), ExtResource("12_il2jm"), ExtResource("13_wjb0r"), ExtResource("14_mc2jv"), ExtResource("15_bo7i5"), ExtResource("16_4h6ng")])
+script = ExtResource("13_817gm")
+seed_list = Array[ExtResource("14_ggc52")]([ExtResource("15_l8ah6"), ExtResource("16_e75v4"), ExtResource("17_8u370"), ExtResource("18_rga7q"), ExtResource("19_6oujy"), ExtResource("20_hi6a0")])
 
 [node name="CenterContainer" type="CenterContainer" parent="Market" unique_id=714705426]
 anchors_preset = 15
@@ -199,7 +199,7 @@ grow_vertical = 2
 [node name="TextureRect" type="TextureRect" parent="Market/CenterContainer" unique_id=2001065684]
 custom_minimum_size = Vector2(437, 432)
 layout_mode = 2
-texture = ExtResource("17_o3ebs")
+texture = ExtResource("21_eo1xk")
 expand_mode = 1
 
 [node name="SeedBox" type="GridContainer" parent="Market/CenterContainer/TextureRect" unique_id=1280467613]
@@ -264,7 +264,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="CharStats" parent="." unique_id=1970819950 instance=ExtResource("10_wse8f")]
+[node name="CharStats" parent="." unique_id=1970819950 instance=ExtResource("22_18clu")]
 
 [node name="HoneyStats" parent="CharStats" index="0" unique_id=1060277852]
 offset_right = 81.0
@@ -277,7 +277,7 @@ offset_bottom = 69.0
 horizontal_alignment = 1
 
 [node name="Inventory" type="CanvasLayer" parent="." unique_id=21765994]
-script = ExtResource("11_k3n1d")
+script = ExtResource("23_4wdv8")
 
 [node name="CenterContainer" type="CenterContainer" parent="Inventory" unique_id=1252581628]
 anchors_preset = 15
@@ -293,7 +293,7 @@ grow_vertical = 2
 texture_filter = 1
 custom_minimum_size = Vector2(415, 443)
 layout_mode = 2
-texture = ExtResource("12_2o6r5")
+texture = ExtResource("24_d46x8")
 expand_mode = 1
 
 [node name="SeedScroll" type="ScrollContainer" parent="Inventory/CenterContainer/TextureRect" unique_id=1769240760]
@@ -309,7 +309,7 @@ size_flags_vertical = 3
 accessibility_region = true
 horizontal_scroll_mode = 0
 
-[node name="SeedList" parent="Inventory/CenterContainer/TextureRect/SeedScroll" unique_id=1184416695 instance=ExtResource("21_bc84e")]
+[node name="SeedList" parent="Inventory/CenterContainer/TextureRect/SeedScroll" unique_id=1184416695 instance=ExtResource("25_3l05q")]
 unique_name_in_owner = true
 layout_mode = 2
 

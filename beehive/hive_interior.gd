@@ -1,14 +1,30 @@
 extends Node2D
 
+const SEED_RESOURCES := {
+	"Common": preload("res://seeds/common.tres"),
+	"Uncommon": preload("res://seeds/uncommon.tres"),
+	"Rare": preload("res://seeds/rare.tres"),
+	"Epic": preload("res://seeds/epic.tres"),
+	"Legendary": preload("res://seeds/legendary.tres"),
+	"Mythical": preload("res://seeds/mythical.tres"),
+}
+
 @export var exit_prompt_text: String = "Exit Hive [E]"
 
 @onready var player = $Player
 @onready var exit_area = $ExitPortal
 @onready var exit_prompt = $ExitPortal/Prompt
 @onready var move_ui = $MoveUi
+@onready var store = $Store
+@onready var market = $Market
 
 var player_near_exit := false
 var is_transitioning := false
+var honey := 5000
+var crops_held := 0
+var crops_value := 0
+var seeds: Dictionary = {}
+var selected_seed: SeedData
 
 func _ready() -> void:
 	if exit_prompt:
@@ -22,13 +38,93 @@ func _ready() -> void:
 	# Connect inventory button on MoveUi if present (or hide if not used inside hive)
 	if move_ui and move_ui.has_node("Inventory"):
 		move_ui.get_node("Inventory").visible = false
+
+	store.interacted.connect(_open_market)
+	store.player_left.connect(_close_market_if_open)
+	market.buy_requested.connect(_buy_seed)
+	market.sell_requested.connect(_sell_all)
+	market.closed.connect(_on_market_closed)
+
+	if not NetworkManager.game_data_loaded.is_connected(_on_game_data_loaded):
+		NetworkManager.game_data_loaded.connect(_on_game_data_loaded)
+	if not NetworkManager.last_game_data.is_empty():
+		_on_game_data_loaded(NetworkManager.last_game_data)
 	
 	# Fade in when entering the scene
 	_fade_in()
 
 func _process(_delta: float) -> void:
-	if player_near_exit and not is_transitioning and Input.is_action_just_pressed("interact"):
+	if not market.visible and player_near_exit and not is_transitioning and Input.is_action_just_pressed("interact"):
 		_exit_to_world()
+
+func _open_market() -> void:
+	_refresh_market()
+	market.open()
+	player.set_physics_process(false)
+
+func _close_market_if_open() -> void:
+	if market.visible:
+		market.close()
+
+func _on_market_closed() -> void:
+	player.set_physics_process(true)
+
+func _on_game_data_loaded(data: Dictionary) -> void:
+	honey = int(data.get("honey", honey))
+	crops_held = int(data.get("crops_held", crops_held))
+	crops_value = int(data.get("crops_value", crops_value))
+
+	var saved_seeds: Variant = data.get("seeds", {})
+	if saved_seeds is Dictionary:
+		seeds.clear()
+		for seed_name in saved_seeds:
+			for rarity in SEED_RESOURCES:
+				if rarity.to_lower() == str(seed_name).to_lower():
+					seeds[SEED_RESOURCES[rarity]] = int(saved_seeds[seed_name])
+					break
+
+	if market.is_node_ready():
+		_refresh_market()
+
+func _buy_seed(seed_data: SeedData) -> void:
+	if honey < seed_data.price:
+		return
+
+	honey -= seed_data.price
+	seeds[seed_data] = seeds.get(seed_data, 0) + 1
+	selected_seed = seed_data
+	_save_game_data()
+	_refresh_market()
+
+func _sell_all() -> void:
+	if crops_value <= 0:
+		return
+
+	honey += crops_value
+	crops_held = 0
+	crops_value = 0
+	_save_game_data()
+	_refresh_market()
+
+func _refresh_market() -> void:
+	var planting := "none"
+	if selected_seed != null:
+		planting = "%s x%d" % [selected_seed.rarity, seeds.get(selected_seed, 0)]
+	market.update_info(crops_held, crops_value, planting)
+
+func _save_game_data() -> void:
+	var seed_counts := {}
+	for seed_data in seeds:
+		if seed_data is SeedData:
+			seed_counts[seed_data.rarity.to_lower()] = seeds[seed_data]
+
+	var game_data: Dictionary = NetworkManager.last_game_data.duplicate(true)
+	game_data["honey"] = honey
+	game_data["seeds"] = seed_counts
+	game_data["crops_held"] = crops_held
+	game_data["crops_value"] = crops_value
+	NetworkManager.last_game_data = game_data
+	NetworkManager.save_game(game_data)
 
 func _on_exit_body_entered(body: Node) -> void:
 	if body == player or body is CharacterBody2D:

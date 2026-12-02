@@ -103,6 +103,10 @@ func _on_server_data_loaded(data: Dictionary) -> void:
 		honey = int(data["honey"])
 	if data.has("nectar"):
 		nectar_total = int(data["nectar"])
+	if data.has("crops_held"):
+		crops_held = int(data["crops_held"])
+	if data.has("crops_value"):
+		crops_value = int(data["crops_value"])
 	
 	if data.has("seeds") and data["seeds"] is Dictionary:
 		seeds.clear()
@@ -131,9 +135,12 @@ func save_to_server() -> void:
 		"nectar": nectar_total,
 		"tier_level": tier_level,
 		"seeds": seed_counts,
-		"plots": _build_plots_data()
+		"plots": _build_plots_data(),
+		"crops_held": crops_held,
+		"crops_value": crops_value,
 	}
 
+	NetworkManager.last_game_data.merge(save_dict, true)
 	NetworkManager.save_game(save_dict)
 
 func _reset_dev_data() -> void:
@@ -300,7 +307,7 @@ func _enter_hive() -> void:
 		tween.tween_property(fade_rect, "modulate:a", 1.0, 0.3)
 		await tween.finished
 
-	get_tree().change_scene_to_file("res://beehive/hive_interior.tscn")
+	get_tree().change_scene_to_file("res://scenes/hive_interior.tscn")
 
 func _close_market_if_open() -> void:
 	if market.visible:

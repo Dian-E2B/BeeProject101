@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="sample102"
-run/main_scene="res://world.tscn"
+run/main_scene="res://scenes/world.tscn"
 run/print_header=false
 config/features=PackedStringArray("4.7", "Mobile")
 run/low_processor_mode=true

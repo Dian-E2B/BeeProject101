@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://btsly4a5t82v5"]
 
 [ext_resource type="Script" uid="uid://bcqiu8hsf3fj" path="res://store/store.gd" id="1_xcoxu"]
-[ext_resource type="Texture2D" uid="uid://bgceqicfklque" path="res://store/market/tindera101.png" id="2_spomf"]
+[ext_resource type="Texture2D" uid="uid://7tjt2ndnhg6i" path="res://beehive/snail_store.png" id="2_egai5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nh2nn"]
 
@@ -18,9 +18,9 @@ scale = Vector2(0.1570116, 0.15206401)
 text = "Shop [E]"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1947980985]
-position = Vector2(-4.7683716e-07, -1.9999995)
-scale = Vector2(0.05335713, 0.050826523)
-texture = ExtResource("2_spomf")
+position = Vector2(7, 8)
+scale = Vector2(0.1340259, 0.13943353)
+texture = ExtResource("2_egai5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1455530458]
 visible = false
