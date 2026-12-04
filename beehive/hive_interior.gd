@@ -14,11 +14,14 @@ const SEED_RESOURCES := {
 @onready var player = $Player
 @onready var exit_area = $ExitPortal
 @onready var exit_prompt = $ExitPortal/Prompt
+@onready var queen_area: Area2D = $Queen_input
+@onready var queen_prompt: Label = $Queen_input/Polygon2D/Prompt
 @onready var move_ui = $MoveUi
 @onready var store = $Store
 @onready var market = $Market
 
 var player_near_exit := false
+var player_near_queen_door := false
 var is_transitioning := false
 var honey := 5000
 var crops_held := 0
@@ -34,6 +37,10 @@ func _ready() -> void:
 	if exit_area:
 		exit_area.body_entered.connect(_on_exit_body_entered)
 		exit_area.body_exited.connect(_on_exit_body_exited)
+
+	queen_area.body_entered.connect(_on_queen_door_body_entered)
+	queen_area.body_exited.connect(_on_queen_door_body_exited)
+	queen_prompt.visible = false
 	
 	# Connect inventory button on MoveUi if present (or hide if not used inside hive)
 	if move_ui and move_ui.has_node("Inventory"):
@@ -54,6 +61,8 @@ func _ready() -> void:
 	_fade_in()
 
 func _process(_delta: float) -> void:
+	if not market.visible and player_near_queen_door and not is_transitioning and Input.is_action_just_pressed("interact"):
+		_enter_queens_room()
 	if not market.visible and player_near_exit and not is_transitioning and Input.is_action_just_pressed("interact"):
 		_exit_to_world()
 
@@ -137,6 +146,30 @@ func _on_exit_body_exited(body: Node) -> void:
 		player_near_exit = false
 		if exit_prompt:
 			exit_prompt.visible = false
+
+func _on_queen_door_body_entered(body: Node) -> void:
+	if body == player:
+		player_near_queen_door = true
+		queen_prompt.visible = true
+
+func _on_queen_door_body_exited(body: Node) -> void:
+	if body == player:
+		player_near_queen_door = false
+		queen_prompt.visible = false
+
+func _enter_queens_room() -> void:
+	is_transitioning = true
+	var fade_rect = $FadeLayer/ColorRect
+	if fade_rect:
+		fade_rect.mouse_filter = Control.MOUSE_FILTER_STOP
+		var tween = create_tween()
+		tween.tween_property(fade_rect, "modulate:a", 1.0, 0.3)
+		await tween.finished
+
+	var error := get_tree().change_scene_to_file("res://scenes/Queens_room_inside.tscn")
+	if error != OK:
+		is_transitioning = false
+		push_error("Could not open Queen's Room: %s" % error_string(error))
 
 func _exit_to_world() -> void:
 	if is_transitioning:

@@ -2,15 +2,16 @@
 
 [ext_resource type="Script" uid="uid://d8ag2yjkco2h" path="res://world.gd" id="1_xgqkh"]
 [ext_resource type="PackedScene" uid="uid://b65kar3jscu2d" path="res://scenes/MoveUI.tscn" id="2_munwf"]
-[ext_resource type="Texture2D" uid="uid://bw0em2mhg57xy" path="res://Uis/world_ui/canopy_background.png" id="3_ts3gi"]
-[ext_resource type="Texture2D" uid="uid://cv2r2jam7xjv8" path="res://Uis/world_ui/branch_canop2.png" id="4_0nbtd"]
+[ext_resource type="Texture2D" uid="uid://drpisdlidjq85" path="res://wireframes/canopy_background_icon.png" id="3_munwf"]
+[ext_resource type="Texture2D" uid="uid://kphq6d2ke51v" path="res://wireframes/branch_canop2_icon.png" id="4_ts3gi"]
 [ext_resource type="Texture2D" uid="uid://b5u11hwmdahvf" path="res://tile/stone_W.png" id="5_37qwj"]
 [ext_resource type="Texture2D" uid="uid://6pmkqcqs13k5" path="res://tile/grass1.1.png" id="6_navra"]
 [ext_resource type="Texture2D" uid="uid://b1t1hu1llifi7" path="res://tile/Fence2.png" id="7_luhhm"]
 [ext_resource type="Texture2D" uid="uid://dvidew40e78hq" path="res://tile/plot1.png" id="8_fh13f"]
-[ext_resource type="Texture2D" uid="uid://b1p2ia8y43im4" path="res://Uis/world_ui/branch_canop_door.png" id="9_rup4s"]
+[ext_resource type="Texture2D" uid="uid://dm5hhy4gq3y3b" path="res://wireframes/branch_canop_door_icon.png" id="9_munwf"]
 [ext_resource type="Script" uid="uid://bjgm8jx0ol0g1" path="res://beehive/hive.gd" id="10_4kbfs"]
 [ext_resource type="PackedScene" uid="uid://cmfaaylcg7mmf" path="res://scenes/Player.tscn" id="11_f17e3"]
+[ext_resource type="Texture2D" uid="uid://bs5kf46f4i5wn" path="res://wireframes/bee_player_icon.png" id="12_0nbtd"]
 [ext_resource type="PackedScene" uid="uid://btsly4a5t82v5" path="res://scenes/Store.tscn" id="12_x2olw"]
 [ext_resource type="Script" uid="uid://3lmyw1yxbnms" path="res://store/market/market.gd" id="13_817gm"]
 [ext_resource type="Script" uid="uid://dnbaohyxgy56c" path="res://seeds/seed_data.gd" id="14_ggc52"]
@@ -85,13 +86,13 @@ repeat_size = Vector2(1508, 1260)
 [node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=511893546]
 position = Vector2(-91, 220.00003)
 scale = Vector2(0.9027064, 1.3390118)
-texture = ExtResource("3_ts3gi")
+texture = ExtResource("3_munwf")
 
 [node name="Branch" type="Node" parent="." unique_id=428512993]
 
 [node name="Sprite2D2" type="Sprite2D" parent="Branch" unique_id=1847693206]
 position = Vector2(158.0001, -637.00006)
-texture = ExtResource("4_0nbtd")
+texture = ExtResource("4_ts3gi")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Branch" unique_id=1780572815]
 
@@ -134,10 +135,10 @@ unique_name_in_owner = true
 
 [node name="Beehive" type="Node" parent="." unique_id=2016855396]
 
-[node name="Sprite2D" type="Sprite2D" parent="Beehive" unique_id=1001351919]
+[node name="Portal" type="Sprite2D" parent="Beehive" unique_id=1001351919]
 position = Vector2(187, -648)
 scale = Vector2(1.0367507, 1.0495777)
-texture = ExtResource("9_rup4s")
+texture = ExtResource("9_munwf")
 
 [node name="Area2D" type="Area2D" parent="Beehive" unique_id=999648951]
 position = Vector2(-530, -440)
@@ -161,12 +162,20 @@ unique_name_in_owner = true
 position = Vector2(-848, -337)
 scale = Vector2(0.4, 0.4)
 
+[node name="Sprite2D" type="Sprite2D" parent="Beehive/Player" unique_id=666299836]
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("12_0nbtd")
+
+[node name="AnimatedSprite2D" parent="Beehive/Player" index="1" unique_id=747784587]
+visible = false
+
 [node name="PromptLabel" type="Label" parent="." unique_id=217243809]
 offset_right = 64.0
 offset_bottom = 23.0
 text = "Plant [E]"
 
 [node name="Store" parent="." unique_id=135781501 instance=ExtResource("12_x2olw")]
+visible = false
 position = Vector2(147.00002, -228.00002)
 rotation = -0.004366609
 scale = Vector2(7.4036717, 7.1392856)

@@ -6,7 +6,12 @@
 [ext_resource type="Texture2D" uid="uid://c5nblmp7gx7sk" path="res://beehive/beehive_interior2.png" id="2_qrqnq"]
 [ext_resource type="PackedScene" uid="uid://b65kar3jscu2d" path="res://scenes/MoveUI.tscn" id="3_move_ui"]
 [ext_resource type="PackedScene" uid="uid://cmfaaylcg7mmf" path="res://scenes/Player.tscn" id="4_player"]
+[ext_resource type="Texture2D" uid="uid://c8gnnd8xjmb41" path="res://wireframes/store_icon.png" id="5_pnxum"]
 [ext_resource type="PackedScene" uid="uid://btsly4a5t82v5" path="res://scenes/Store.tscn" id="5_qrqnq"]
+[ext_resource type="Texture2D" uid="uid://bs5kf46f4i5wn" path="res://wireframes/bee_player_icon.png" id="7_1gbpi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tufg1"]
+size = Vector2(153, 112)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
 size = Vector2(80, 80)
@@ -17,9 +22,14 @@ size = Vector2(4.332231, 2.0652647)
 [node name="HiveInterior" type="Node2D" unique_id=1722288525]
 script = ExtResource("1_script")
 
+[node name="line2dtemp" type="Line2D" parent="." unique_id=1735690214]
+points = PackedVector2Array(-594, 7, -604, 893, 1026, 891, 1028, 1, -594, -1)
+
 [node name="Market" parent="." unique_id=152536498 instance=ExtResource("2_8h21n")]
+visible = false
 
 [node name="Background2" type="Sprite2D" parent="." unique_id=2044000211]
+visible = false
 position = Vector2(207, 448)
 scale = Vector2(0.757, 0.757)
 texture = ExtResource("2_qrqnq")
@@ -32,14 +42,22 @@ scale = Vector2(4.142857, 3.4324324)
 visible = true
 
 [node name="Sprite2D" parent="Store" index="1" unique_id=1947980985]
+visible = false
 position = Vector2(24.379303, 14.85825)
 scale = Vector2(0.17319222, 0.2039541)
 
 [node name="CollisionShape2D" parent="Store" index="2" unique_id=1455530458]
+visible = true
 position = Vector2(11.827587, 0)
 scale = Vector2(7.5, 5.2496567)
 
+[node name="Temp" type="Sprite2D" parent="Store" unique_id=983007712]
+position = Vector2(8.965519, 0)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_pnxum")
+
 [node name="Background" type="Sprite2D" parent="." unique_id=590797283]
+visible = false
 position = Vector2(207, 448)
 scale = Vector2(0.757, 0.757)
 texture = ExtResource("2_5ldd5")
@@ -47,8 +65,30 @@ texture = ExtResource("2_5ldd5")
 [node name="Boundaries" type="StaticBody2D" parent="." unique_id=851868118]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Boundaries" unique_id=176266946]
-visible = false
-polygon = PackedVector2Array(107, 578, 109, 558, 240, 559, 239, 574, 225, 597, 281, 595, 278, 603, 315, 597, 354, 589, 442, 605, 355, 660, 431, 655, 416, 677, 484, 665, 549, 658, 583, 682, 614, 668, 663, 680, 661, 646, 891, 689, 893, 717, 572, 887, 997, 892, 996, 434, -585, 433, -584, 893, -240, 950, 595, 947, 1004, 893, 572, 887, -227, 898, -446, 723, -430, 690, -253, 660, -238, 625, -242, 690, -186, 686, -148, 673, -117, 678, -99, 687, -82, 683, -50, 690, -24, 686, -32, 661, -13, 657, 45, 661, 57, 651, -45, 591)
+polygon = PackedVector2Array(107, 578, 109, 558, 240, 559, 239, 574, 225, 597, 281, 595, 278, 603, 315, 597, 354, 589, 442, 605, 355, 660, 431, 655, 416, 677, 484, 665, 549, 658, 583, 682, 614, 668, 663, 680, 661, 646, 891, 689, 893, 717, 572, 887, 997, 892, 996, 434, -585, 433, -584, 893, -240, 950, 595, 947, 1004, 893, 572, 887, -227, 898, -446, 723, -430, 690, -427, 671, -238, 625, -242, 690, -186, 686, -148, 673, -117, 678, -99, 687, -82, 683, -50, 690, -24, 686, -32, 661, -13, 657, 45, 661, 57, 651, -45, 591)
+
+[node name="Queen_input" type="Area2D" parent="." unique_id=243477730]
+position = Vector2(29, 54.5)
+
+[node name="Polygon2D" type="Polygon2D" parent="Queen_input" unique_id=671080978]
+position = Vector2(-51, -73)
+color = Color(0.41215247, 0.41215247, 0.41215247, 1)
+polygon = PackedVector2Array(-402, 455, -408, 728, -254, 638, -256, 356)
+
+[node name="Prompt" type="Label" parent="Queen_input/Polygon2D" unique_id=1719264001]
+offset_left = -424.0
+offset_top = 556.0
+offset_right = -224.0
+offset_bottom = 586.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Queen's Room [E]"
+horizontal_alignment = 1
+
+[node name="Queen_coli" type="CollisionShape2D" parent="Queen_input" unique_id=1974244984]
+position = Vector2(-381, 585)
+shape = SubResource("RectangleShape2D_tufg1")
 
 [node name="ExitPortal" type="Area2D" parent="." unique_id=1327578257]
 position = Vector2(207, 800)
@@ -78,10 +118,14 @@ horizontal_alignment = 1
 position = Vector2(201.99998, 711)
 scale = Vector2(0.4, 0.4)
 
-[node name="CollisionShape2D" parent="Player" index="1" unique_id=957325445]
+[node name="CollisionShape2D" parent="Player" index="2" unique_id=957325445]
 position = Vector2(-12.4999695, 164.99976)
 scale = Vector2(17.312096, 26.631006)
 shape = SubResource("RectangleShape2D_mem6c")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Player" unique_id=1250424771]
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("7_1gbpi")
 
 [node name="MoveUi" parent="." unique_id=214848001 instance=ExtResource("3_move_ui")]
 

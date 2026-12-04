@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bg0h18e473k6y"]
+
+[ext_resource type="PackedScene" uid="uid://cmfaaylcg7mmf" path="res://scenes/Player.tscn" id="1_f4gyp"]
+[ext_resource type="PackedScene" uid="uid://b65kar3jscu2d" path="res://scenes/MoveUI.tscn" id="2_q0jkb"]
+
+[node name="QueensRoomInside" type="Node2D" unique_id=979642836]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=64560896]
+visible = false
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1599563382]
+color = Color(0.74558026, 0.7455802, 0.7455802, 1)
+polygon = PackedVector2Array(-804, -313, -783, 1201, 1314, 1199, 1323, -320)
+
+[node name="Player" parent="." unique_id=1510979019 instance=ExtResource("1_f4gyp")]
+position = Vector2(209, 620)
+
+[node name="MoveUi" parent="." unique_id=1756824548 instance=ExtResource("2_q0jkb")]

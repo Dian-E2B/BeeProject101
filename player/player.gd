@@ -57,7 +57,7 @@ func _physics_process(_delta: float) -> void:
 func _play_anim(anim_name: String) -> void:
 	sprite.scale = ANIM_SCALES.get(anim_name, Vector2.ONE)
 	sprite.offset = ANIM_OFFSETS.get(anim_name, Vector2.ZERO)
-	sprite.play(anim_name)
+	#sprite.play(anim_name)
 
 func _start_walk() -> void:
 	is_walking = true
