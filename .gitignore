@@ -1,8 +1,8 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
-sample102.apk
 sample102work.apk
+sample102.apk
 addons/godot_dragon_bones.daylily-zeleen/bin/~libgddragonbones.windows.template_debug.x86_64.dll
 /webex
 .vscode/settings.json

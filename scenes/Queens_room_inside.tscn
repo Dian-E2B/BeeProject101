@@ -1,18 +1,121 @@
 [gd_scene format=3 uid="uid://bg0h18e473k6y"]
 
 [ext_resource type="PackedScene" uid="uid://cmfaaylcg7mmf" path="res://scenes/Player.tscn" id="1_f4gyp"]
+[ext_resource type="Script" uid="uid://daispdchxntdy" path="res://queen/queens_room_inside.gd" id="1_pdu1e"]
+[ext_resource type="Texture2D" uid="uid://cse317ddfk1f7" path="res://queen/queen_nest.png" id="2_dybud"]
+[ext_resource type="Texture2D" uid="uid://5wmbl5xgyvpk" path="res://Uis/world_ui/queen_room.png" id="2_k05u2"]
 [ext_resource type="PackedScene" uid="uid://b65kar3jscu2d" path="res://scenes/MoveUI.tscn" id="2_q0jkb"]
+[ext_resource type="Texture2D" uid="uid://b7km0kfevlkul" path="res://queen/queen_main.png" id="4_3m8ll"]
+[ext_resource type="Texture2D" uid="uid://eaqx7bam2yae" path="res://Uis/honey_jar.png" id="7_2px51"]
+[ext_resource type="Texture2D" uid="uid://cva81cpaxwk3i" path="res://options/inventory_ui.png" id="7_k05u2"]
 
-[node name="QueensRoomInside" type="Node2D" unique_id=979642836]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nh2nn"]
+size = Vector2(90, 48)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=64560896]
-visible = false
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nh2nn"]
+texture = ExtResource("7_k05u2")
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1599563382]
-color = Color(0.74558026, 0.7455802, 0.7455802, 1)
-polygon = PackedVector2Array(-804, -313, -783, 1201, 1314, 1199, 1323, -320)
+[node name="QueensRoomInside" type="Node2D" unique_id=1879900723]
+script = ExtResource("1_pdu1e")
+
+[node name="Backgorund" type="Sprite2D" parent="." unique_id=64560896]
+position = Vector2(439, 782)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2_k05u2")
+
+[node name="QueenNest" type="Sprite2D" parent="." unique_id=2046802194]
+position = Vector2(427.99988, 528.99994)
+scale = Vector2(0.3, 0.3)
+skew = 0.16057026
+texture = ExtResource("2_dybud")
+
+[node name="QueenMain" type="Sprite2D" parent="." unique_id=1811905671]
+position = Vector2(400, 531)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("4_3m8ll")
 
 [node name="Player" parent="." unique_id=1510979019 instance=ExtResource("1_f4gyp")]
-position = Vector2(209, 620)
+position = Vector2(204, 683)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1920383388]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1212881038]
+scale = Vector2(0.99999994, 1)
+build_mode = 1
+polygon = PackedVector2Array(-114, 684, -115, 759, -353, 790, -353, 66, 1259, 74, 1237, 787, 652, 781, 651.00006, 701, 530.00006, 686, 466.99008, 649.05865, 198.12802, 642.19183, 39.000004, 680)
 
 [node name="MoveUi" parent="." unique_id=1756824548 instance=ExtResource("2_q0jkb")]
+visible = false
+
+[node name="Feedtrigger" type="Area2D" parent="." unique_id=95127862]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Feedtrigger" unique_id=930040511]
+position = Vector2(368, 661)
+shape = SubResource("RectangleShape2D_nh2nn")
+
+[node name="Feedprompt" type="Label" parent="." unique_id=1219058224]
+offset_left = 322.0
+offset_top = 589.0
+offset_right = 415.0
+offset_bottom = 612.0
+text = "Feed Queen (E)"
+
+[node name="FeedInput" type="CanvasLayer" parent="." unique_id=264234749]
+visible = false
+
+[node name="Panel" type="PanelContainer" parent="FeedInput" unique_id=1893506770]
+texture_filter = 1
+texture_repeat = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 284.0
+offset_right = -10.0
+offset_bottom = -236.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_nh2nn")
+
+[node name="MarginContainer" type="MarginContainer" parent="FeedInput/Panel" unique_id=890803390]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 65
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 68
+
+[node name="TextureRect" type="TextureRect" parent="FeedInput/Panel/MarginContainer" unique_id=1303118588]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.6, 0.6)
+texture = ExtResource("7_2px51")
+expand_mode = 1
+
+[node name="BoxContainer" type="BoxContainer" parent="FeedInput/Panel/MarginContainer" unique_id=1117925594]
+layout_mode = 2
+vertical = true
+
+[node name="Label" type="Label" parent="FeedInput/Panel/MarginContainer/BoxContainer" unique_id=638180251]
+layout_mode = 2
+size_flags_vertical = 1
+offset_transform_enabled = true
+text = "000"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="FeedInput/Panel/MarginContainer" unique_id=286132248]
+layout_mode = 2
+theme_override_constants/separation = 93
+alignment = 1
+
+[node name="feedbutton" type="Button" parent="FeedInput/Panel/MarginContainer/HBoxContainer" unique_id=2073371396]
+layout_mode = 2
+size_flags_vertical = 8
+text = "Feed"
+flat = true
+
+[node name="cancelbutton" type="Button" parent="FeedInput/Panel/MarginContainer/HBoxContainer" unique_id=1759388274]
+layout_mode = 2
+size_flags_vertical = 8
+text = "Cancel"
+flat = true

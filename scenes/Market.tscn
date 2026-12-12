@@ -60,7 +60,6 @@ focus_mode = 0
 text = "Sell all crops"
 
 [node name="CloseButton" type="Button" parent="." unique_id=2113190622]
-unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 offset_left = 361.0
 offset_top = 260.0
@@ -70,11 +69,3 @@ focus_mode = 0
 text = "Close
 "
 flat = true
-
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1075201292]
-visible = false
-propagate_maximum_size = false
-offset_left = 26.0
-offset_top = 43.0
-offset_right = 130.0
-offset_bottom = 136.0

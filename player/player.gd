@@ -7,14 +7,13 @@ const FACING_DEADZONE := 0.2
 
 # Tweak these numbers until idle and walk look the same size
 const ANIM_SCALES := {
-	"idle": Vector2(1.005,1.518),
-	"walk": Vector2(0.983, 1.356),
+	"idle": Vector2.ONE,
+	"walk": Vector2.ONE,
 }
 
-# Optional: shift the sprite if the feet jump when switching
 const ANIM_OFFSETS := {
-	#"idle": Vector2(0, 0),
-	#"walk": Vector2(0, 0),
+	"idle": Vector2.ZERO,
+	"walk": Vector2.ZERO,
 }
 
 var is_walking := false
@@ -55,9 +54,7 @@ func _physics_process(_delta: float) -> void:
 			_stop_walk()
 
 func _play_anim(anim_name: String) -> void:
-	sprite.scale = ANIM_SCALES.get(anim_name, Vector2.ONE)
-	sprite.offset = ANIM_OFFSETS.get(anim_name, Vector2.ZERO)
-	#sprite.play(anim_name)
+	sprite.play(anim_name)
 
 func _start_walk() -> void:
 	is_walking = true

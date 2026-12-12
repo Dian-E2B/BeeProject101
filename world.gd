@@ -11,7 +11,7 @@ const CROP_SCENE := preload("res://crops/Crops.tscn")
 @onready var char_stats: CanvasLayer = $CharStats
 @onready var inventory: CanvasLayer = $Inventory
 @onready var hive = $Beehive/Area2D
-
+@onready var close_button: Button = $CloseButton
 var is_transitioning := false
 
 var honey := 5000
@@ -76,6 +76,7 @@ func _ready() -> void:
 	$MoveUi.inventory_pressed.connect(_toggle_inventory)
 	$MoveUi.dev_reset_requested.connect(_reset_dev_data)
 	inventory.seed_selected.connect(_on_inventory_seed_selected)
+	inventory.get_node("CloseButton").pressed.connect(_toggle_inventory)
 	child_entered_tree.connect(_on_child_added)
 
 	# Fade in when returning or loading world

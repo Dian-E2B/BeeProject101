@@ -15,7 +15,7 @@ const SEED_RESOURCES := {
 @onready var exit_area = $ExitPortal
 @onready var exit_prompt = $ExitPortal/Prompt
 @onready var queen_area: Area2D = $Queen_input
-@onready var queen_prompt: Label = $Queen_input/Polygon2D/Prompt
+@onready var queen_prompt: Label = $Queen_input/QueenLabelEnterPrompt
 @onready var move_ui = $MoveUi
 @onready var store = $Store
 @onready var market = $Market
@@ -184,7 +184,7 @@ func _exit_to_world() -> void:
 		tween.tween_property(fade_rect, "modulate:a", 1.0, 0.3)
 		await tween.finished
 	
-	get_tree().change_scene_to_file("res://world.tscn")
+	get_tree().change_scene_to_file("res://scenes/world.tscn")
 
 func _fade_in() -> void:
 	var fade_rect = $FadeLayer/ColorRect

@@ -5,7 +5,7 @@ signal buy_requested(seed_data: SeedData)
 signal closed
 @export var seed_list: Array[SeedData]
 @onready var sell_button: Button = %SellButton
-@onready var close_button: Button = %CloseButton
+@onready var close_button: Button = $CloseButton
 @onready var info_label: Label = %Info
 const SEED_SLOT:= preload("res://scenes/SeedSlot.tscn")
 @onready var seed_box: GridContainer = %SeedBox
