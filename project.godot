@@ -14,7 +14,7 @@ config/name="sample102"
 run/main_scene="res://scenes/world.tscn"
 run/print_header=false
 config/features=PackedStringArray("4.7", "Mobile")
-run/low_processor_mode=true
+run/low_processor_mode=false
 config/icon="res://icon.svg"
 
 [autoload]
@@ -93,3 +93,5 @@ common/physics_interpolation=true
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
+2d/snap/snap_2d_transforms_to_pixel=false
+2d/snap/snap_2d_vertices_to_pixel=false

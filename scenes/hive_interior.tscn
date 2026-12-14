@@ -17,6 +17,9 @@ size = Vector2(80, 80)
 [node name="HiveInterior" type="Node2D" unique_id=1722288525]
 script = ExtResource("1_script")
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1365051378]
+position = Vector2(207, 448)
+
 [node name="Market" parent="." unique_id=152536498 instance=ExtResource("2_8h21n")]
 visible = false
 

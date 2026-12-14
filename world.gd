@@ -11,6 +11,7 @@ const CROP_SCENE := preload("res://crops/Crops.tscn")
 @onready var char_stats: CanvasLayer = $CharStats
 @onready var inventory: CanvasLayer = $Inventory
 @onready var hive = $Beehive/Area2D
+@onready var camera: Camera2D = $Camera2D
 @onready var close_button: Button = $CloseButton
 var is_transitioning := false
 
@@ -78,6 +79,9 @@ func _ready() -> void:
 	inventory.seed_selected.connect(_on_inventory_seed_selected)
 	inventory.get_node("CloseButton").pressed.connect(_toggle_inventory)
 	child_entered_tree.connect(_on_child_added)
+	if is_instance_valid(camera) and is_instance_valid(player):
+		camera.global_position = player.global_position
+		camera.reset_physics_interpolation()
 
 	# Fade in when returning or loading world
 	var fade_rect = $FadeLayer/ColorRect if has_node("FadeLayer/ColorRect") else null
@@ -183,6 +187,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			_open_inventory_for_plot(cell)
 			get_viewport().set_input_as_handled()
 	
+func _physics_process(_delta: float) -> void:
+	if is_instance_valid(camera) and is_instance_valid(player):
+		camera.global_position = player.global_position
+
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("inventory"):
 		_toggle_inventory()

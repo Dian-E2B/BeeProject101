@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d8ag2yjkco2h" path="res://world.gd" id="1_xgqkh"]
 [ext_resource type="PackedScene" uid="uid://b65kar3jscu2d" path="res://scenes/MoveUI.tscn" id="2_munwf"]
 [ext_resource type="Texture2D" uid="uid://bw0em2mhg57xy" path="res://Uis/world_ui/canopy_background.png" id="3_munwf"]
+[ext_resource type="Texture2D" uid="uid://c13fiwrb455ne" path="res://Uis/branch_v3.png" id="4_dss4m"]
 [ext_resource type="Texture2D" uid="uid://cv2r2jam7xjv8" path="res://Uis/world_ui/branch_canop2.png" id="4_ts3gi"]
 [ext_resource type="Texture2D" uid="uid://b5u11hwmdahvf" path="res://tile/stone_W.png" id="5_37qwj"]
 [ext_resource type="Texture2D" uid="uid://6pmkqcqs13k5" path="res://tile/grass1.1.png" id="6_navra"]
@@ -73,22 +74,29 @@ scroll_scale = Vector2(0.3, 0.3)
 repeat_size = Vector2(1508, 1260)
 
 [node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=511893546]
+visible = false
 position = Vector2(-91, 220.00003)
 scale = Vector2(0.9027064, 1.3390118)
 texture = ExtResource("3_munwf")
 
 [node name="Branch" type="Node" parent="." unique_id=428512993]
 
+[node name="BranchV3" type="Sprite2D" parent="Branch" unique_id=1092211239]
+position = Vector2(-768, 456)
+scale = Vector2(2, 2)
+texture = ExtResource("4_dss4m")
+
 [node name="Sprite2D2" type="Sprite2D" parent="Branch" unique_id=1847693206]
-position = Vector2(158.0001, -637.00006)
+visible = false
+position = Vector2(-13, 15)
 texture = ExtResource("4_ts3gi")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Branch" unique_id=1780572815]
 
 [node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Branch/StaticBody2D" unique_id=1531915509]
-visible = false
-position = Vector2(255, -249)
-polygon = PackedVector2Array(-1286, -108, -924, -70, -937, -350, -530, -340, -510, -222, -554, -114, -646, -20, -560, -8, -294, 40, 612, 146, 612, 570, 417, 497, 287, 446, 34, 404, -911, 229, -1164, 238, -1164, -90, -1289, -108, -1316, 501, 868, 812, 858, -470, 618, -468, -286, -468, -692, -468, -1274, -502)
+position = Vector2(-584, -42)
+build_mode = 1
+polygon = PackedVector2Array(-294, 278, -704, 242, -1011, 411, -1128, 494, -1132, 1056, -759, 1201, -217, 1243, 353, 1326, 619, 1267, 743, 1160, 826, 1074, 802, 525, 591, 528, 367, 470, 177, 452, 498, 245, 522, 114, 522, 14, 163, 24, 4, 245, -158, 273)
 
 [node name="Ground" type="TileMapLayer" parent="Branch" unique_id=832311833]
 visible = false
@@ -113,10 +121,11 @@ tile_set = SubResource("TileSet_hiqwa")
 unique_name_in_owner = true
 y_sort_enabled = true
 texture_filter = 1
-position = Vector2(-43, 99)
+position = Vector2(27.2, 62.2)
 rotation = -0.008726646
-skew = 0.073303826
-tile_map_data = PackedByteArray("AAD3/wIAAAAAAAAAAAD5/wAAAAAAAAAAAAD6/wEAAAAAAAAAAAD8////AAAAAAAAAAD9/wAAAAAAAAAAAAD///7/AAAAAAAAAAABAP7/AAAAAAAAAAAEAP3/AAAAAAAAAAADAPz/AAAAAAAAAAAGAPv/AAAAAAAAAAD0/wMAAAAAAAAAAAAIAPv/AAAAAAAAAAA=")
+scale = Vector2(1.3, 1.3)
+skew = -0.19198622
+tile_map_data = PackedByteArray("AADy/wkAAAAAAAAAAAD1/wgAAAAAAAAAAAD4/wcAAAAAAAAAAAD7/wYAAAAAAAAAAADw/wsAAAAAAAAAAADz/woAAAAAAAAAAAD2/wkAAAAAAAAAAAD5/wgAAAAAAAAAAADu/w0AAAAAAAAAAADx/wwAAAAAAAAAAAD0/wsAAAAAAAAAAAD3/woAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_ic0uy")
 
 [node name="Crops" type="Node2D" parent="Branch" unique_id=865307741]
@@ -125,6 +134,7 @@ unique_name_in_owner = true
 [node name="Beehive" type="Node" parent="." unique_id=2016855396]
 
 [node name="Portal" type="Sprite2D" parent="Beehive" unique_id=1001351919]
+visible = false
 position = Vector2(187, -648)
 scale = Vector2(1.0367507, 1.0495777)
 texture = ExtResource("9_0nbtd")
@@ -143,13 +153,25 @@ text = "Enter [E]"
 horizontal_alignment = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Beehive/Area2D" unique_id=261879574]
-position = Vector2(39, -20)
+position = Vector2(240, 468)
 shape = SubResource("RectangleShape2D_hive")
 
 [node name="Player" parent="Beehive" unique_id=1510979019 instance=ExtResource("11_f17e3")]
 unique_name_in_owner = true
-position = Vector2(-848, -337)
-scale = Vector2(0.4, 0.4)
+position = Vector2(-473.00006, 343.00003)
+scale = Vector2(0.7, 0.7)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2092652249]
+visible = false
+position = Vector2(-3, 7)
+zoom = Vector2(0.5, 0.5)
+process_callback = 0
+limit_left = -1720
+limit_top = -1198
+limit_right = 158
+limit_bottom = 2145
+editor_draw_screen = false
+metadata/_edit_lock_ = true
 
 [node name="PromptLabel" type="Label" parent="." unique_id=217243809]
 offset_right = 64.0

@@ -743,9 +743,3 @@ frame_progress = 0.46873614
 position = Vector2(9, 18)
 scale = Vector2(5, 5)
 shape = SubResource("CapsuleShape2D_muqmd")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1365051377]
-texture_filter = 1
-position = Vector2(7, -47)
-scale = Vector2(0.5, 0.5)
-editor_draw_screen = false

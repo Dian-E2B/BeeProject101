@@ -18,6 +18,9 @@ texture = ExtResource("7_k05u2")
 [node name="QueensRoomInside" type="Node2D" unique_id=1879900723]
 script = ExtResource("1_pdu1e")
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1365051379]
+position = Vector2(360, 500)
+
 [node name="Backgorund" type="Sprite2D" parent="." unique_id=64560896]
 position = Vector2(439, 782)
 scale = Vector2(0.9, 0.9)
