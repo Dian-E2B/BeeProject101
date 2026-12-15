@@ -199,20 +199,19 @@ func _process(_delta: float) -> void:
 		prompt.visible = false
 		return
 
-	var cell := _get_player_cell()
-	var on_plot := _is_plot_unlocked(cell)
-
-	if not on_plot:
+	var nearby_plot := _get_nearby_plot()
+	if nearby_plot.is_empty():
 		prompt.visible = false
 		return
+	var cell: Vector2i = nearby_plot["cell"]
 
 	if not planted.has(cell):
 		if _has_any_seed():
 			_show_prompt(cell, "Choose seed [E]")
-			if Input.is_action_just_pressed("interact"):
-				_open_inventory_for_plot(cell)
 		else:
-			_show_prompt(cell, "Need seeds")
+			_show_prompt(cell, "Plant [E] (need seeds)")
+		if Input.is_action_just_pressed("interact"):
+			_open_inventory_for_plot(cell)
 	elif planted[cell].is_rotten:
 		_show_prompt(cell, "Remove rotten crop [E]")
 		if Input.is_action_just_pressed("interact"):
@@ -287,10 +286,28 @@ func _remove_rotten_crop(cell: Vector2i) -> void:
 	save_to_server()
 
 			
-func _get_player_cell() -> Vector2i:
-	# Use the feet so it feels right on the isometric grid
-	var feet := player.global_position + Vector2(0, 8)
-	return plots.local_to_map(plots.to_local(feet))
+func _get_nearby_plot() -> Dictionary:
+	# Compare in world space.  The plot layer is scaled, skewed, and rotated, so
+	# comparing its untransformed map coordinates makes the interaction area miss
+	# the visible plot after the map is moved.
+	var player_feet := player.global_position + Vector2(0, 24)
+	var max_distance := 150.0
+	var nearest_cell := Vector2i.ZERO
+	var nearest_distance := max_distance
+	var found := false
+
+	for plot in unlocked_plot_cells:
+		var cell: Vector2i = plot
+		var plot_position := plots.to_global(plots.map_to_local(cell))
+		var distance := player_feet.distance_to(plot_position)
+		if distance <= nearest_distance:
+			nearest_cell = cell
+			nearest_distance = distance
+			found = true
+
+	if not found:
+		return {}
+	return {"cell": nearest_cell}
 
 func _show_prompt(cell: Vector2i, text: String) -> void:
 	prompt.text = text

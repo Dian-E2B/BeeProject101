@@ -90,7 +90,7 @@ texture = ExtResource("3_munwf")
 [node name="Branch" type="Node" parent="." unique_id=428512993]
 
 [node name="BranchV3" type="Sprite2D" parent="Branch" unique_id=1092211239]
-position = Vector2(-768, 456)
+position = Vector2(-967, 521)
 scale = Vector2(2, 2)
 texture = ExtResource("4_dss4m")
 
@@ -102,9 +102,10 @@ texture = ExtResource("4_ts3gi")
 [node name="StaticBody2D" type="StaticBody2D" parent="Branch" unique_id=1780572815]
 
 [node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Branch/StaticBody2D" unique_id=1531915509]
-position = Vector2(-584, -42)
+position = Vector2(-836.0027, 10.150391)
+rotation = -0.0052161785
 build_mode = 1
-polygon = PackedVector2Array(-294, 278, -704, 242, -1011, 411, -1128, 494, -1132, 1056, -759, 1201, -217, 1243, 353, 1326, 619, 1267, 743, 1160, 826, 1074, 802, 525, 591, 528, 367, 470, 177, 452, 498, 245, 522, 114, 522, 14, 163, 24, 4, 245, -158, 273)
+polygon = PackedVector2Array(-294, 278, -499, 263, -704, 242, -1011, 411, -1128, 494, -1132, 1056, -759, 1201, -217, 1243, 353, 1326, 619, 1267, 743, 1160, 826, 1074, 802, 525, 591, 528, 367, 470, 177, 452, 498, 245, 522, 114, 522, 14, 163, 24, 4, 245, -158, 273)
 
 [node name="Ground" type="TileMapLayer" parent="Branch" unique_id=832311833]
 visible = false
@@ -129,7 +130,7 @@ tile_set = SubResource("TileSet_hiqwa")
 unique_name_in_owner = true
 y_sort_enabled = true
 texture_filter = 1
-position = Vector2(27.2, 62.2)
+position = Vector2(-179.8, 157.2)
 rotation = -0.008726646
 scale = Vector2(1.3, 1.3)
 skew = -0.19198622
@@ -166,7 +167,7 @@ shape = SubResource("RectangleShape2D_hive")
 
 [node name="Player" parent="Beehive" unique_id=1510979019 instance=ExtResource("11_f17e3")]
 unique_name_in_owner = true
-position = Vector2(-473.00006, 343.00003)
+position = Vector2(-791, 339)
 scale = Vector2(0.7, 0.7)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2092652249]
@@ -180,11 +181,6 @@ limit_right = 158
 limit_bottom = 2145
 editor_draw_screen = false
 metadata/_edit_lock_ = true
-
-[node name="PromptLabel" type="Label" parent="." unique_id=217243809]
-offset_right = 64.0
-offset_bottom = 23.0
-text = "Plant [E]"
 
 [node name="Store" parent="." unique_id=135781501 instance=ExtResource("12_x2olw")]
 visible = false
@@ -210,3 +206,15 @@ color = Color(0, 0, 0, 1)
 [node name="Market" parent="." unique_id=152536498 instance=ExtResource("17_7t5mc")]
 
 [node name="Inventory" parent="." unique_id=21765994 instance=ExtResource("15_xo05s")]
+
+[node name="PromptLabel" type="Label" parent="." unique_id=217243809]
+offset_left = -115.0
+offset_top = 160.0
+offset_right = 485.0
+offset_bottom = 220.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 42
+text = "Plant [E]"
+horizontal_alignment = 1
