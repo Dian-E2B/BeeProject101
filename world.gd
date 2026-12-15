@@ -1,6 +1,7 @@
 extends Node2D
 
 const CROP_SCENE := preload("res://crops/Crops.tscn")
+const LOCKED_PLOT_SOURCE_ID := 1
 @onready var plots: TileMapLayer = %Plots
 @onready var player: CharacterBody2D = %Player
 @onready var prompt: Label = $PromptLabel
@@ -182,7 +183,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_click:
 		var world_pos := get_canvas_transform().affine_inverse() * click_pos
 		var cell := plots.local_to_map(plots.to_local(world_pos))
-		var is_plot := plots.get_cell_source_id(cell) != -1
+		var is_plot := _is_plot_unlocked(cell)
 		if is_plot and not planted.has(cell):
 			_open_inventory_for_plot(cell)
 			get_viewport().set_input_as_handled()
@@ -199,7 +200,7 @@ func _process(_delta: float) -> void:
 		return
 
 	var cell := _get_player_cell()
-	var on_plot := plots.get_cell_source_id(cell) != -1
+	var on_plot := _is_plot_unlocked(cell)
 
 	if not on_plot:
 		prompt.visible = false
@@ -389,9 +390,9 @@ func _cache_plot_cells() -> void:
 	plot_cells.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
 		var screen_a := plots.to_global(plots.map_to_local(a))
 		var screen_b := plots.to_global(plots.map_to_local(b))
-		if not is_equal_approx(screen_a.x, screen_b.x):
-			return screen_a.x < screen_b.x
-		return screen_a.y < screen_b.y
+		if not is_equal_approx(screen_a.y, screen_b.y):
+			return screen_a.y < screen_b.y
+		return screen_a.x < screen_b.x
 	)
 	plot_tiles.clear()
 	plot_order.clear()
@@ -410,8 +411,8 @@ func _apply_plot_tier() -> void:
 	unlocked_plot_cells.clear()
 	for index in range(plot_cells.size()):
 		var cell := plot_cells[index]
+		var tile: Dictionary = plot_tiles[cell]
 		if index < tier_level:
-			var tile: Dictionary = plot_tiles[cell]
 			plots.set_cell(
 				cell,
 				int(tile["source_id"]),
@@ -420,7 +421,12 @@ func _apply_plot_tier() -> void:
 			)
 			unlocked_plot_cells[cell] = true
 		else:
-			plots.erase_cell(cell)
+			plots.set_cell(
+				cell,
+				LOCKED_PLOT_SOURCE_ID,
+				Vector2i.ZERO,
+				0
+			)
 
 	for cell in planted:
 		if is_instance_valid(planted[cell]):

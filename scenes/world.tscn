@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://6pmkqcqs13k5" path="res://tile/grass1.1.png" id="6_navra"]
 [ext_resource type="Texture2D" uid="uid://b1t1hu1llifi7" path="res://tile/Fence2.png" id="7_luhhm"]
 [ext_resource type="Texture2D" uid="uid://dvidew40e78hq" path="res://tile/plot1.png" id="8_fh13f"]
+[ext_resource type="Texture2D" uid="uid://chu5l4xbxpmi7" path="res://tile/plot1_locked.png" id="8_locked"]
 [ext_resource type="Texture2D" uid="uid://b1p2ia8y43im4" path="res://Uis/world_ui/branch_canop_door.png" id="9_0nbtd"]
 [ext_resource type="Script" uid="uid://bjgm8jx0ol0g1" path="res://beehive/hive.gd" id="10_4kbfs"]
 [ext_resource type="PackedScene" uid="uid://cmfaaylcg7mmf" path="res://scenes/Player.tscn" id="11_f17e3"]
@@ -54,12 +55,19 @@ texture_region_size = Vector2i(256, 256)
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, 41)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_locked_plot"]
+texture = ExtResource("8_locked")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 41)
+
 [sub_resource type="TileSet" id="TileSet_ic0uy"]
 tile_shape = 1
 tile_layout = 3
 tile_size = Vector2i(141, 110)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_wse8f")
+sources/1 = SubResource("TileSetAtlasSource_locked_plot")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hive"]
 size = Vector2(160, 120)
