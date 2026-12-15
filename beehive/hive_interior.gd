@@ -19,6 +19,7 @@ const SEED_RESOURCES := {
 @onready var move_ui = $MoveUi
 @onready var store = $Store
 @onready var market = $Market
+@onready var camera: Camera2D = $Camera2D
 
 var player_near_exit := false
 var player_near_queen_door := false
@@ -59,6 +60,13 @@ func _ready() -> void:
 	
 	# Fade in when entering the scene
 	_fade_in()
+	if is_instance_valid(camera) and is_instance_valid(player):
+		camera.global_position = player.global_position
+		camera.reset_physics_interpolation()
+
+func _physics_process(_delta: float) -> void:
+	if is_instance_valid(camera) and is_instance_valid(player):
+		camera.global_position = player.global_position
 
 func _process(_delta: float) -> void:
 	if not market.visible and player_near_queen_door and not is_transitioning and Input.is_action_just_pressed("interact"):

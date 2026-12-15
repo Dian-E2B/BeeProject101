@@ -7,9 +7,12 @@
 [ext_resource type="PackedScene" uid="uid://b65kar3jscu2d" path="res://scenes/MoveUI.tscn" id="3_move_ui"]
 [ext_resource type="PackedScene" uid="uid://cmfaaylcg7mmf" path="res://scenes/Player.tscn" id="4_player"]
 [ext_resource type="PackedScene" uid="uid://btsly4a5t82v5" path="res://scenes/Store.tscn" id="5_qrqnq"]
+[ext_resource type="Texture2D" uid="uid://27fetwmv4bdx" path="res://beehive/beehive_interior_p1.png" id="6_hswkw"]
+[ext_resource type="Texture2D" uid="uid://bwp2f7mgnoqtc" path="res://beehive/beehive_interior_merchant.png" id="9_mgh1o"]
+[ext_resource type="Texture2D" uid="uid://cj3oiqw5i5vof" path="res://beehive/beehive_interior_p2.png" id="10_agqkr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tufg1"]
-size = Vector2(153, 112)
+size = Vector2(205.5, 138)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
 size = Vector2(80, 80)
@@ -17,18 +20,17 @@ size = Vector2(80, 80)
 [node name="HiveInterior" type="Node2D" unique_id=1722288525]
 script = ExtResource("1_script")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1365051378]
-position = Vector2(207, 448)
-
 [node name="Market" parent="." unique_id=152536498 instance=ExtResource("2_8h21n")]
 visible = false
 
 [node name="Background2" type="Sprite2D" parent="." unique_id=2044000211]
+visible = false
 position = Vector2(207, 448)
 scale = Vector2(0.757, 0.757)
 texture = ExtResource("2_qrqnq")
 
 [node name="Store" parent="." unique_id=135781501 instance=ExtResource("5_qrqnq")]
+visible = false
 position = Vector2(112, 411)
 scale = Vector2(4.142857, 3.4324324)
 
@@ -45,6 +47,7 @@ position = Vector2(11.827587, 0)
 scale = Vector2(7.5, 5.2496567)
 
 [node name="Background" type="Sprite2D" parent="." unique_id=590797283]
+visible = false
 position = Vector2(207, 448)
 scale = Vector2(0.757, 0.757)
 texture = ExtResource("2_5ldd5")
@@ -52,7 +55,13 @@ texture = ExtResource("2_5ldd5")
 [node name="Boundaries" type="StaticBody2D" parent="." unique_id=851868118]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Boundaries" unique_id=176266946]
+visible = false
 polygon = PackedVector2Array(107, 578, 109, 558, 240, 559, 239, 574, 225, 597, 281, 595, 278, 603, 315, 597, 354, 589, 442, 605, 355, 660, 431, 655, 416, 677, 484, 665, 549, 658, 583, 682, 614, 668, 663, 680, 661, 646, 891, 689, 893, 717, 572, 887, 997, 892, 996, 434, -585, 433, -584, 893, -240, 950, 595, 947, 1004, 893, 572, 887, -227, 898, -446, 723, -430, 690, -427, 671, -238, 625, -242, 690, -186, 686, -148, 673, -117, 678, -99, 687, -82, 683, -50, 690, -24, 686, -32, 661, -13, 657, 45, 661, 57, 651, -45, 591)
+
+[node name="BeehiveInteriorP1" type="Sprite2D" parent="Boundaries" unique_id=229416926]
+position = Vector2(1458.0001, 33.5)
+scale = Vector2(1.2910053, 1.295759)
+texture = ExtResource("6_hswkw")
 
 [node name="Queen_input" type="Area2D" parent="." unique_id=243477730]
 position = Vector2(29, 54.5)
@@ -75,7 +84,7 @@ text = "Queen's Room [E]"
 horizontal_alignment = 1
 
 [node name="Queen_coli" type="CollisionShape2D" parent="Queen_input" unique_id=1974244984]
-position = Vector2(-381, 585)
+position = Vector2(1932, -1101.5)
 shape = SubResource("RectangleShape2D_tufg1")
 
 [node name="ExitPortal" type="Area2D" parent="." unique_id=1327578257]
@@ -102,26 +111,51 @@ theme_override_font_sizes/font_size = 18
 text = "Exit Hive [E]"
 horizontal_alignment = 1
 
-[node name="Player" parent="." unique_id=1510979019 instance=ExtResource("4_player")]
-position = Vector2(201.99998, 711)
-scale = Vector2(0.4, 0.4)
-
 [node name="MoveUi" parent="." unique_id=214848001 instance=ExtResource("3_move_ui")]
 
 [node name="FadeLayer" type="CanvasLayer" parent="." unique_id=1863560981]
 layer = 10
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="FadeLayer" unique_id=1350802229]
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -15.0
-offset_right = 18.0
-offset_bottom = 55.0
+offset_left = -25.0
+offset_top = -13.0
+offset_right = 19.0
+offset_bottom = 9.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1671688514]
+visible = false
+position = Vector2(-3, 7)
+zoom = Vector2(0.5, 0.5)
+process_callback = 0
+limit_left = 481
+limit_top = -1715
+limit_right = 2439
+limit_bottom = 1775
+editor_draw_screen = false
+metadata/_edit_lock_ = true
+
+[node name="BeehiveInteriorMerchant" type="Sprite2D" parent="." unique_id=555597296]
+texture_filter = 1
+position = Vector2(897, 647)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("9_mgh1o")
+
+[node name="BeehiveInteriorP2" type="Sprite2D" parent="." unique_id=88502908]
+position = Vector2(920, 648)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("10_agqkr")
+
+[node name="Player" parent="." unique_id=1510979019 instance=ExtResource("4_player")]
+position = Vector2(1457, 1488)
+scale = Vector2(0.7, 0.7)
 
 [editable path="Store"]

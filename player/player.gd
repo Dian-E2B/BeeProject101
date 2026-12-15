@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED := 200.0
+const SPEED := 300.0
 const FACING_DEADZONE := 0.2
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
