@@ -20,6 +20,8 @@ const SEED_RESOURCES := {
 @onready var store = $Store
 @onready var market = $Market
 @onready var camera: Camera2D = $Camera2D
+@onready var ant_working: AnimatedSprite2D = $AntWorking
+@onready var ant_working_2: AnimatedSprite2D = $AntWorking2
 
 var player_near_exit := false
 var player_near_queen_door := false
@@ -29,20 +31,25 @@ var crops_held := 0
 var crops_value := 0
 var seeds: Dictionary = {}
 var selected_seed: SeedData
+var store_entered := false;
 
 func _ready() -> void:
+	ant_working.play("hammer101")
+	ant_working_2.play("hammer101")
 	if exit_prompt:
 		exit_prompt.visible = false
 		exit_prompt.text = exit_prompt_text
-	
+
+
 	if exit_area:
 		exit_area.body_entered.connect(_on_exit_body_entered)
 		exit_area.body_exited.connect(_on_exit_body_exited)
-
+	
 	queen_area.body_entered.connect(_on_queen_door_body_entered)
 	queen_area.body_exited.connect(_on_queen_door_body_exited)
 	queen_prompt.visible = false
-	
+
+
 	# Connect inventory button on MoveUi if present (or hide if not used inside hive)
 	if move_ui and move_ui.has_node("Inventory"):
 		move_ui.get_node("Inventory").visible = false

@@ -724,7 +724,7 @@ animations = [{
 "speed": 30.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_muqmd"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_hswkw"]
 
 [node name="Player" type="CharacterBody2D" unique_id=1510979019]
 texture_filter = 1
@@ -740,6 +740,6 @@ animation = &"walk"
 frame_progress = 0.46873614
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=957325445]
-position = Vector2(9, 18)
+position = Vector2(13.333334, 23.333334)
 scale = Vector2(5, 5)
-shape = SubResource("CapsuleShape2D_muqmd")
+shape = SubResource("CircleShape2D_hswkw")
