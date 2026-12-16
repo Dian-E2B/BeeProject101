@@ -20,6 +20,10 @@ const SEED_RESOURCES := {
 @onready var store = $Store
 @onready var market = $Market
 @onready var camera: Camera2D = $Camera2D
+@onready var ant_working: AnimatedSprite2D = $AntWorking
+@onready var ant_working_2: AnimatedSprite2D = $AntWorking2
+@onready var ant_working_area: Area2D = $AntWorking/Area2D
+@onready var ant_working_bubble: Panel = $AntWorking/Panel
 
 var player_near_exit := false
 var player_near_queen_door := false
@@ -29,20 +33,28 @@ var crops_held := 0
 var crops_value := 0
 var seeds: Dictionary = {}
 var selected_seed: SeedData
+var store_entered := false;
 
 func _ready() -> void:
+	_inititalize()
+
 	if exit_prompt:
 		exit_prompt.visible = false
 		exit_prompt.text = exit_prompt_text
-	
+
+
 	if exit_area:
 		exit_area.body_entered.connect(_on_exit_body_entered)
 		exit_area.body_exited.connect(_on_exit_body_exited)
+	
+	ant_working_area.body_entered.connect(_ant_talking.bind(true))
+	ant_working_area.body_exited.connect(_ant_talking.bind(false))
 
 	queen_area.body_entered.connect(_on_queen_door_body_entered)
 	queen_area.body_exited.connect(_on_queen_door_body_exited)
 	queen_prompt.visible = false
-	
+
+
 	# Connect inventory button on MoveUi if present (or hide if not used inside hive)
 	if move_ui and move_ui.has_node("Inventory"):
 		move_ui.get_node("Inventory").visible = false
@@ -64,6 +76,14 @@ func _ready() -> void:
 		camera.global_position = player.global_position
 		camera.reset_physics_interpolation()
 
+func _inititalize() -> void:
+	ant_working.play("hammer101")
+	ant_working_bubble.visible = false
+	
+	await get_tree().create_timer(1.0).timeout
+	ant_working_2.play("hammer101")
+	
+	
 func _physics_process(_delta: float) -> void:
 	if is_instance_valid(camera) and is_instance_valid(player):
 		camera.global_position = player.global_position
@@ -201,3 +221,15 @@ func _fade_in() -> void:
 		fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var tween = create_tween()
 		tween.tween_property(fade_rect, "modulate:a", 0.0, 0.3)
+
+
+func _ant_talking(body: Node2D, entered: bool) -> void:
+	var labelthis = $AntWorking2/Panel/Label
+	if body == player:
+		if entered:
+			ant_working_bubble.visible = true
+			labelthis.visible = true
+		else:
+			ant_working_bubble.visible = false
+			labelthis.visible = false
+	

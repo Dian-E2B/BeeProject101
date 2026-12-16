@@ -1,27 +1,31 @@
 [gd_scene format=3 uid="uid://btsly4a5t82v5"]
 
 [ext_resource type="Script" uid="uid://bcqiu8hsf3fj" path="res://store/store.gd" id="1_xcoxu"]
-[ext_resource type="Texture2D" uid="uid://7tjt2ndnhg6i" path="res://beehive/snail_store.png" id="2_egai5"]
+[ext_resource type="Texture2D" uid="uid://bwp2f7mgnoqtc" path="res://beehive/beehive_interior_merchant.png" id="2_egai5"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_nh2nn"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lw67d"]
+size = Vector2(63.555557, 33.556393)
 
 [node name="Store" type="Area2D" unique_id=135781501]
 script = ExtResource("1_xcoxu")
 
-[node name="Prompt" type="Label" parent="." unique_id=149998914]
-visible = false
-offset_left = -5.0
-offset_top = -17.0
-offset_right = 58.0
-offset_bottom = 6.0
-scale = Vector2(0.1570116, 0.15206401)
-text = "Shop [E]"
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1947980985]
-position = Vector2(7, 8)
-scale = Vector2(0.1340259, 0.13943353)
+[node name="BeehiveInteriorMerchant" type="Sprite2D" parent="." unique_id=1895844084]
+texture_filter = 1
+position = Vector2(8, -50)
 texture = ExtResource("2_egai5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1455530458]
 visible = false
-shape = SubResource("CircleShape2D_nh2nn")
+z_index = 100
+position = Vector2(4.499999, 36.02474)
+scale = Vector2(2.2499998, 6.495052)
+shape = SubResource("RectangleShape2D_lw67d")
+
+[node name="StorePrompt" type="Label" parent="." unique_id=1941845994]
+z_index = 100
+offset_left = -59.999817
+offset_top = -210.99988
+offset_right = 3.000183
+offset_bottom = -187.99988
+scale = Vector2(1.7907162, 1.8386092)
+text = "Trade [E]"

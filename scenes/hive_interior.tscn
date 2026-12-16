@@ -6,16 +6,173 @@
 [ext_resource type="Texture2D" uid="uid://c5nblmp7gx7sk" path="res://beehive/beehive_interior2.png" id="2_qrqnq"]
 [ext_resource type="PackedScene" uid="uid://b65kar3jscu2d" path="res://scenes/MoveUI.tscn" id="3_move_ui"]
 [ext_resource type="PackedScene" uid="uid://cmfaaylcg7mmf" path="res://scenes/Player.tscn" id="4_player"]
+[ext_resource type="Texture2D" uid="uid://cj4a4baqg04fd" path="res://beehive/beehive_interior_broken.jpeg" id="5_hswkw"]
 [ext_resource type="PackedScene" uid="uid://btsly4a5t82v5" path="res://scenes/Store.tscn" id="5_qrqnq"]
-[ext_resource type="Texture2D" uid="uid://27fetwmv4bdx" path="res://beehive/beehive_interior_p1.png" id="6_hswkw"]
-[ext_resource type="Texture2D" uid="uid://bwp2f7mgnoqtc" path="res://beehive/beehive_interior_merchant.png" id="9_mgh1o"]
 [ext_resource type="Texture2D" uid="uid://cj3oiqw5i5vof" path="res://beehive/beehive_interior_p2.png" id="10_agqkr"]
+[ext_resource type="Texture2D" uid="uid://br12jj4qbksk2" path="res://extras/ant/ant_v1/Armature_animtion0_00.png" id="42_s2ywi"]
+[ext_resource type="Texture2D" uid="uid://vs3wcqox6aj0" path="res://extras/ant/ant_v1/Armature_animtion0_01.png" id="43_bd04y"]
+[ext_resource type="Texture2D" uid="uid://dbjjf5knanomg" path="res://extras/ant/ant_v1/Armature_animtion0_02.png" id="44_hrybd"]
+[ext_resource type="Texture2D" uid="uid://dar6qb2ui70p" path="res://extras/ant/ant_v1/Armature_animtion0_03.png" id="45_sf5is"]
+[ext_resource type="Texture2D" uid="uid://dqawam528a2ok" path="res://extras/ant/ant_v1/Armature_animtion0_04.png" id="46_rdcyp"]
+[ext_resource type="Texture2D" uid="uid://dpabn6h8t0lpl" path="res://extras/ant/ant_v1/Armature_animtion0_05.png" id="47_f0a1l"]
+[ext_resource type="Texture2D" uid="uid://cpl52aul44cft" path="res://extras/ant/ant_v1/Armature_animtion0_06.png" id="48_sma84"]
+[ext_resource type="Texture2D" uid="uid://cgkx10xvfw77l" path="res://extras/ant/ant_v1/Armature_animtion0_07.png" id="49_qwu3d"]
+[ext_resource type="Texture2D" uid="uid://cbqlafn64n70o" path="res://extras/ant/ant_v1/Armature_animtion0_08.png" id="50_ptc4a"]
+[ext_resource type="Texture2D" uid="uid://p54jclewah7p" path="res://extras/ant/ant_v1/Armature_animtion0_09.png" id="51_wks4d"]
+[ext_resource type="Texture2D" uid="uid://70ye5cj7vjac" path="res://extras/ant/ant_v1/Armature_animtion0_10.png" id="52_v3vq1"]
+[ext_resource type="Texture2D" uid="uid://d3pl1458ch04d" path="res://extras/ant/ant_v1/Armature_animtion0_11.png" id="53_rcux2"]
+[ext_resource type="Texture2D" uid="uid://bws51d36wq5up" path="res://extras/ant/ant_v1/Armature_animtion0_12.png" id="54_awcqt"]
+[ext_resource type="Texture2D" uid="uid://mkomm2ywc6wt" path="res://extras/ant/ant_v1/Armature_animtion0_13.png" id="55_kf4x7"]
+[ext_resource type="Texture2D" uid="uid://dvpvx07rcele8" path="res://extras/ant/ant_v1/Armature_animtion0_14.png" id="56_fkb38"]
+[ext_resource type="Texture2D" uid="uid://b60edkf07160g" path="res://extras/ant/ant_v1/Armature_animtion0_15.png" id="57_rxurd"]
+[ext_resource type="Texture2D" uid="uid://cwlb7hf0nuby6" path="res://extras/ant/ant_v1/Armature_animtion0_16.png" id="58_a3whe"]
+[ext_resource type="Texture2D" uid="uid://ddeau5b2hyhrp" path="res://extras/ant/ant_v1/Armature_animtion0_17.png" id="59_uhmcs"]
+[ext_resource type="Texture2D" uid="uid://dfyp2on1upbmx" path="res://extras/ant/ant_v1/Armature_animtion0_18.png" id="60_70jkc"]
+[ext_resource type="Texture2D" uid="uid://xb71afmy7xx" path="res://extras/ant/ant_v1/Armature_animtion0_19.png" id="61_4ov78"]
+[ext_resource type="Texture2D" uid="uid://cgchkm5lqqe2a" path="res://extras/ant/ant_v1/Armature_animtion0_20.png" id="62_fkvf1"]
+[ext_resource type="Texture2D" uid="uid://c1msm5awvoviv" path="res://extras/ant/ant_v1/Armature_animtion0_21.png" id="63_awbbd"]
+[ext_resource type="Texture2D" uid="uid://5jd86dglpw3o" path="res://extras/ant/ant_v1/Armature_animtion0_22.png" id="64_qschp"]
+[ext_resource type="Texture2D" uid="uid://b3gak5dpvpc57" path="res://extras/ant/ant_v1/Armature_animtion0_23.png" id="65_4degn"]
+[ext_resource type="Texture2D" uid="uid://vugylgnxnhvh" path="res://extras/ant/ant_v1/Armature_animtion0_24.png" id="66_178o1"]
+[ext_resource type="Texture2D" uid="uid://bd4imh1gjlff7" path="res://extras/ant/ant_v1/Armature_animtion0_25.png" id="67_37fl6"]
+[ext_resource type="Texture2D" uid="uid://wxgwi8jtejtv" path="res://extras/ant/ant_v1/Armature_animtion0_26.png" id="68_kchtk"]
+[ext_resource type="Texture2D" uid="uid://ck0lkyba3wigp" path="res://extras/ant/ant_v1/Armature_animtion0_27.png" id="69_ere5i"]
+[ext_resource type="Texture2D" uid="uid://dm46g1xparrcd" path="res://extras/ant/ant_v1/Armature_animtion0_28.png" id="70_d7m3v"]
+[ext_resource type="Texture2D" uid="uid://ggk1ua28habd" path="res://extras/ant/ant_v1/Armature_animtion0_29.png" id="71_5stoh"]
+[ext_resource type="Texture2D" uid="uid://pvi324ribvr4" path="res://extras/ant/ant_v1/Armature_animtion0_30.png" id="72_fb2o6"]
+[ext_resource type="Texture2D" uid="uid://owpsne24m5ej" path="res://extras/ant/ant_v1/Armature_animtion0_31.png" id="73_hnbm6"]
+[ext_resource type="Texture2D" uid="uid://ha38snricg8n" path="res://extras/ant/ant_v1/Armature_animtion0_32.png" id="74_ukl48"]
+[ext_resource type="Texture2D" uid="uid://ce4ysqf6nybt8" path="res://Uis/chat-bubble.png" id="75_s2ywi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tufg1"]
 size = Vector2(205.5, 138)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
 size = Vector2(80, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tufg1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("42_s2ywi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_bd04y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_hrybd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_sf5is")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_rdcyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_f0a1l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_sma84")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_qwu3d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_ptc4a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_wks4d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_v3vq1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_rcux2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_awcqt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_kf4x7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_fkb38")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_rxurd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_a3whe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_uhmcs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_70jkc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_4ov78")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_fkvf1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_awbbd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_qschp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_4degn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_178o1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_37fl6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_kchtk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_ere5i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_d7m3v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_5stoh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_fb2o6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_hnbm6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_ukl48")
+}],
+"loop": 1,
+"name": &"hammer101",
+"speed": 30.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_naokq"]
+size = Vector2(230, 330)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_muqmd"]
+texture = ExtResource("75_s2ywi")
+
+[sub_resource type="SystemFont" id="SystemFont_tei3s"]
+
+[sub_resource type="FontVariation" id="FontVariation_jyddk"]
+base_font = SubResource("SystemFont_tei3s")
+
+[sub_resource type="LabelSettings" id="LabelSettings_bd04y"]
+line_spacing = 1.0
+font = SubResource("FontVariation_jyddk")
+font_size = 37
+font_color = Color(0.062487274, 0.062487274, 0.062487274, 1)
 
 [node name="HiveInterior" type="Node2D" unique_id=1722288525]
 script = ExtResource("1_script")
@@ -29,39 +186,25 @@ position = Vector2(207, 448)
 scale = Vector2(0.757, 0.757)
 texture = ExtResource("2_qrqnq")
 
-[node name="Store" parent="." unique_id=135781501 instance=ExtResource("5_qrqnq")]
-visible = false
-position = Vector2(112, 411)
-scale = Vector2(4.142857, 3.4324324)
-
-[node name="Prompt" parent="Store" index="0" unique_id=149998914]
-visible = true
-
-[node name="Sprite2D" parent="Store" index="1" unique_id=1947980985]
-position = Vector2(24.379303, 14.85825)
-scale = Vector2(0.17319222, 0.2039541)
-
-[node name="CollisionShape2D" parent="Store" index="2" unique_id=1455530458]
-visible = true
-position = Vector2(11.827587, 0)
-scale = Vector2(7.5, 5.2496567)
-
 [node name="Background" type="Sprite2D" parent="." unique_id=590797283]
 visible = false
 position = Vector2(207, 448)
 scale = Vector2(0.757, 0.757)
 texture = ExtResource("2_5ldd5")
 
-[node name="Boundaries" type="StaticBody2D" parent="." unique_id=851868118]
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Boundaries" unique_id=176266946]
-visible = false
-polygon = PackedVector2Array(107, 578, 109, 558, 240, 559, 239, 574, 225, 597, 281, 595, 278, 603, 315, 597, 354, 589, 442, 605, 355, 660, 431, 655, 416, 677, 484, 665, 549, 658, 583, 682, 614, 668, 663, 680, 661, 646, 891, 689, 893, 717, 572, 887, 997, 892, 996, 434, -585, 433, -584, 893, -240, 950, 595, 947, 1004, 893, 572, 887, -227, 898, -446, 723, -430, 690, -427, 671, -238, 625, -242, 690, -186, 686, -148, 673, -117, 678, -99, 687, -82, 683, -50, 690, -24, 686, -32, 661, -13, 657, 45, 661, 57, 651, -45, 591)
-
-[node name="BeehiveInteriorP1" type="Sprite2D" parent="Boundaries" unique_id=229416926]
-position = Vector2(1458.0001, 33.5)
+[node name="BeehiveInteriorP1" type="Sprite2D" parent="." unique_id=229416926]
+position = Vector2(1473, 34)
 scale = Vector2(1.2910053, 1.295759)
-texture = ExtResource("6_hswkw")
+texture = ExtResource("5_hswkw")
+
+[node name="Store" parent="." unique_id=135781501 instance=ExtResource("5_qrqnq")]
+position = Vector2(899, 706)
+scale = Vector2(1.3, 1.3)
+
+[node name="BeehiveInteriorP2" type="Sprite2D" parent="." unique_id=88502908]
+position = Vector2(920, 648)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("10_agqkr")
 
 [node name="Queen_input" type="Area2D" parent="." unique_id=243477730]
 position = Vector2(29, 54.5)
@@ -143,19 +286,81 @@ limit_bottom = 1775
 editor_draw_screen = false
 metadata/_edit_lock_ = true
 
-[node name="BeehiveInteriorMerchant" type="Sprite2D" parent="." unique_id=555597296]
-texture_filter = 1
-position = Vector2(897, 647)
-scale = Vector2(1.3, 1.3)
-texture = ExtResource("9_mgh1o")
+[node name="AntWorking" type="AnimatedSprite2D" parent="." unique_id=1645107552]
+z_as_relative = false
+y_sort_enabled = true
+position = Vector2(1668, 889)
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_tufg1")
+animation = &"hammer101"
+frame_progress = 0.46897617
 
-[node name="BeehiveInteriorP2" type="Sprite2D" parent="." unique_id=88502908]
-position = Vector2(920, 648)
-scale = Vector2(1.3, 1.3)
-texture = ExtResource("10_agqkr")
+[node name="Area2D" type="Area2D" parent="AntWorking" unique_id=803084807]
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AntWorking/Area2D" unique_id=1211596342]
+visible = false
+position = Vector2(-130, 145.71428)
+shape = SubResource("RectangleShape2D_naokq")
+
+[node name="Panel" type="Panel" parent="AntWorking" unique_id=1064174658]
+texture_filter = 1
+anchors_preset = -1
+anchor_left = 0.554
+anchor_top = 0.342
+anchor_right = 0.56100005
+anchor_bottom = 0.34800002
+offset_left = -314.4915
+offset_top = -577.252
+offset_right = 113.576965
+offset_bottom = -259.45947
+theme_override_styles/panel = SubResource("StyleBoxTexture_muqmd")
+
+[node name="Label" type="Label" parent="AntWorking/Panel" unique_id=497093616]
+layout_mode = 0
+offset_left = 65.7142
+offset_top = 128.57143
+offset_right = 310.7142
+offset_bottom = 179.8572
+scale = Vector2(1.2291666, 1.2941166)
+text = "Coming Soon!"
+label_settings = SubResource("LabelSettings_bd04y")
+
+[node name="AntWorking2" type="AnimatedSprite2D" parent="." unique_id=1853840533]
+z_as_relative = false
+y_sort_enabled = true
+position = Vector2(1364, 558)
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_tufg1")
+animation = &"hammer101"
+frame_progress = 0.5958003
+
+[node name="Panel" type="Panel" parent="AntWorking2" unique_id=1515608073]
+visible = false
+anchors_preset = -1
+anchor_left = 0.554
+anchor_top = 0.342
+anchor_right = 0.56100005
+anchor_bottom = 0.34800002
+offset_left = -314.4915
+offset_top = -577.252
+offset_right = 113.576965
+offset_bottom = -259.45947
+theme_override_styles/panel = SubResource("StyleBoxTexture_muqmd")
+
+[node name="Label" type="Label" parent="AntWorking2/Panel" unique_id=711367985]
+layout_mode = 0
+offset_left = 8.571533
+offset_top = -180.0
+offset_right = 302.85718
+offset_bottom = -78.57141
+
+[node name="Barricade1" type="StaticBody2D" parent="." unique_id=951958183]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Barricade1" unique_id=1416702266]
+build_mode = 1
+polygon = PackedVector2Array(934, 1267, 1894, 1251, 1842, 1166, 1826, 1083, 1761, 1039, 1536, 1044, 1422, 983, 1413, 973, 1250, 878, 1147, 740, 1079, 678, 996, 733, 937, 758, 919, 782, 846, 808, 685, 870, 654, 1015, 781, 1044, 859, 1026, 978, 992, 1048, 1046, 1061, 1067, 1100, 1093, 1121, 1132, 1074, 1173, 929, 1145)
 
 [node name="Player" parent="." unique_id=1510979019 instance=ExtResource("4_player")]
-position = Vector2(1457, 1488)
+position = Vector2(1032, 859.00006)
 scale = Vector2(0.7, 0.7)
-
-[editable path="Store"]
