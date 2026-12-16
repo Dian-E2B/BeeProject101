@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c5nblmp7gx7sk" path="res://beehive/beehive_interior2.png" id="2_qrqnq"]
 [ext_resource type="PackedScene" uid="uid://b65kar3jscu2d" path="res://scenes/MoveUI.tscn" id="3_move_ui"]
 [ext_resource type="PackedScene" uid="uid://cmfaaylcg7mmf" path="res://scenes/Player.tscn" id="4_player"]
-[ext_resource type="Texture2D" uid="uid://cj4a4baqg04fd" path="res://beehive/beehive_interior_broken.jpeg" id="5_hswkw"]
+[ext_resource type="Texture2D" uid="uid://cugsfe7607s4d" path="res://beehive/beehive_interior_broken.png" id="5_jyddk"]
 [ext_resource type="PackedScene" uid="uid://btsly4a5t82v5" path="res://scenes/Store.tscn" id="5_qrqnq"]
 [ext_resource type="Texture2D" uid="uid://cj3oiqw5i5vof" path="res://beehive/beehive_interior_p2.png" id="10_agqkr"]
 [ext_resource type="Texture2D" uid="uid://br12jj4qbksk2" path="res://extras/ant/ant_v1/Armature_animtion0_00.png" id="42_s2ywi"]
@@ -164,6 +164,7 @@ size = Vector2(230, 330)
 texture = ExtResource("75_s2ywi")
 
 [sub_resource type="SystemFont" id="SystemFont_tei3s"]
+subpixel_positioning = 0
 
 [sub_resource type="FontVariation" id="FontVariation_jyddk"]
 base_font = SubResource("SystemFont_tei3s")
@@ -195,7 +196,7 @@ texture = ExtResource("2_5ldd5")
 [node name="BeehiveInteriorP1" type="Sprite2D" parent="." unique_id=229416926]
 position = Vector2(1473, 34)
 scale = Vector2(1.2910053, 1.295759)
-texture = ExtResource("5_hswkw")
+texture = ExtResource("5_jyddk")
 
 [node name="Store" parent="." unique_id=135781501 instance=ExtResource("5_qrqnq")]
 position = Vector2(899, 706)
@@ -359,7 +360,7 @@ offset_bottom = -78.57141
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Barricade1" unique_id=1416702266]
 build_mode = 1
-polygon = PackedVector2Array(934, 1267, 1894, 1251, 1842, 1166, 1826, 1083, 1761, 1039, 1536, 1044, 1422, 983, 1413, 973, 1250, 878, 1147, 740, 1079, 678, 996, 733, 937, 758, 919, 782, 846, 808, 685, 870, 654, 1015, 781, 1044, 859, 1026, 978, 992, 1048, 1046, 1061, 1067, 1100, 1093, 1121, 1132, 1074, 1173, 929, 1145)
+polygon = PackedVector2Array(934, 1267, 1894, 1251, 1842, 1166, 1826, 1083, 1761, 1039, 1531, 1048, 1526, 948, 1434, 948, 1388, 976, 1331, 809, 1173, 797, 1113, 792, 1040, 793, 957, 799, 894, 809, 846, 808, 685, 870, 654, 1015, 781, 1044, 859, 1026, 978, 992, 1048, 1046, 1061, 1067, 1100, 1093, 1121, 1132, 1074, 1173, 929, 1145)
 
 [node name="Player" parent="." unique_id=1510979019 instance=ExtResource("4_player")]
 position = Vector2(1032, 859.00006)
