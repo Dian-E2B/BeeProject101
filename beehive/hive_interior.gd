@@ -13,7 +13,7 @@ const SEED_RESOURCES := {
 
 @onready var player = $Player
 @onready var exit_area = $ExitPortal
-@onready var exit_prompt = $ExitPortal/Prompt
+@onready var exit_prompt = $ExitPortal/PromptExit
 @onready var queen_area: Area2D = $Queen_input
 @onready var queen_prompt: Label = $Queen_input/QueenLabelEnterPrompt
 @onready var move_ui = $MoveUi

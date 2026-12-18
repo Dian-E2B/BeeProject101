@@ -1,0 +1,564 @@
+[gd_scene format=3 uid="uid://cmfaaylcg7mmf"]
+
+[ext_resource type="Script" uid="uid://lwoi8dv273o" path="res://player/player.gd" id="1_xhfnw"]
+[ext_resource type="Texture2D" uid="uid://cc7vjn3v0342u" path="res://player/animations/player_walking/Armature_animtion0_00.png" id="63_24r77"]
+[ext_resource type="Texture2D" uid="uid://dxkfs86tj1xqj" path="res://player/animations/player_walking/Armature_animtion0_01.png" id="64_07ay5"]
+[ext_resource type="Texture2D" uid="uid://cfflsh268kg7k" path="res://player/animations/player_walking/Armature_animtion0_02.png" id="65_onyu1"]
+[ext_resource type="Texture2D" uid="uid://bvgx133kqihmd" path="res://player/animations/player_walking/Armature_animtion0_03.png" id="66_2cdbf"]
+[ext_resource type="Texture2D" uid="uid://cdkmwlhbanjy" path="res://player/animations/player_walking/Armature_animtion0_04.png" id="67_ksomn"]
+[ext_resource type="Texture2D" uid="uid://bmnp65do0wu6t" path="res://player/animations/player_walking/Armature_animtion0_05.png" id="68_we1n3"]
+[ext_resource type="Texture2D" uid="uid://dndjvm2p8b0le" path="res://player/animations/player_walking/Armature_animtion0_06.png" id="69_1lbfo"]
+[ext_resource type="Texture2D" uid="uid://c0vdm8gr6qgof" path="res://player/animations/player_walking/Armature_animtion0_07.png" id="70_53r4w"]
+[ext_resource type="Texture2D" uid="uid://c82y3r2nowvar" path="res://player/animations/player_walking/Armature_animtion0_08.png" id="71_36yat"]
+[ext_resource type="Texture2D" uid="uid://d125gkgywy5gd" path="res://player/animations/player_walking/Armature_animtion0_09.png" id="72_aybtq"]
+[ext_resource type="Texture2D" uid="uid://c1vs3xkdrdxl0" path="res://player/animations/player_walking/Armature_animtion0_10.png" id="73_wy8pi"]
+[ext_resource type="Texture2D" uid="uid://cg13816bt6bk7" path="res://player/animations/player_walking/Armature_animtion0_11.png" id="74_eav3a"]
+[ext_resource type="Texture2D" uid="uid://dnifd3u5pisbi" path="res://player/animations/player_walking/Armature_animtion0_12.png" id="75_t8j6b"]
+[ext_resource type="Texture2D" uid="uid://dkvkvg4y0qc3m" path="res://player/animations/player_walking/Armature_animtion0_13.png" id="76_yoxdq"]
+[ext_resource type="Texture2D" uid="uid://bv5ydq8wvsq0m" path="res://player/animations/player_walking/Armature_animtion0_14.png" id="77_difmb"]
+[ext_resource type="Texture2D" uid="uid://ydxfjjabbucx" path="res://player/animations/player_walking/Armature_animtion0_15.png" id="78_aefqw"]
+[ext_resource type="Texture2D" uid="uid://dy31ct8rf7o8f" path="res://player/animations/player_walking/Armature_animtion0_16.png" id="79_w2coj"]
+[ext_resource type="Texture2D" uid="uid://ck5xo8t5jfagd" path="res://player/animations/player_walking/Armature_animtion0_17.png" id="80_6osir"]
+[ext_resource type="Texture2D" uid="uid://ba30dduh378r1" path="res://player/animations/player_walking/Armature_animtion0_18.png" id="81_fo62r"]
+[ext_resource type="Texture2D" uid="uid://btksi3r1ibuqi" path="res://player/animations/player_walking/Armature_animtion0_19.png" id="82_oc1r7"]
+[ext_resource type="Texture2D" uid="uid://babcyq5qqkikk" path="res://player/animations/player_walking/Armature_animtion0_20.png" id="83_pd6lf"]
+[ext_resource type="Texture2D" uid="uid://bqrvue1ufcao" path="res://player/animations/player_walking/Armature_animtion0_21.png" id="84_welc4"]
+[ext_resource type="Texture2D" uid="uid://bqxguiasx6cbb" path="res://player/animations/player_walking/Armature_animtion0_22.png" id="85_h22a3"]
+[ext_resource type="Texture2D" uid="uid://b2wivfvu6nbk0" path="res://player/animations/player_walking/Armature_animtion0_23.png" id="86_o6aky"]
+[ext_resource type="Texture2D" uid="uid://cburmnxin3umt" path="res://player/animations/player_walking/Armature_animtion0_24.png" id="87_c7mby"]
+[ext_resource type="Texture2D" uid="uid://jau77q4be875" path="res://player/animations/player_walking/Armature_animtion0_25.png" id="88_cemgs"]
+[ext_resource type="Texture2D" uid="uid://b6mfpxkk04v60" path="res://player/animations/player_walking/Armature_animtion0_26.png" id="89_ros5g"]
+[ext_resource type="Texture2D" uid="uid://07lfismdeitd" path="res://player/animations/player_walking/Armature_animtion0_27.png" id="90_hq6m0"]
+[ext_resource type="Texture2D" uid="uid://ceg8tbpuejq5b" path="res://player/animations/player_walking/Armature_animtion0_28.png" id="91_q1583"]
+[ext_resource type="Texture2D" uid="uid://b16af5cghhrtm" path="res://player/animations/player_walking/Armature_animtion0_29.png" id="92_pslnn"]
+[ext_resource type="Texture2D" uid="uid://dbaamrxtquiwx" path="res://player/animations/player_walking/Armature_animtion0_30.png" id="93_1qwah"]
+[ext_resource type="Texture2D" uid="uid://65uh7stjx1ig" path="res://player/animations/player_walking/Armature_animtion0_31.png" id="94_2wche"]
+[ext_resource type="Texture2D" uid="uid://dtf2yf5kula67" path="res://player/animations/player_walking/Armature_animtion0_32.png" id="95_nl87q"]
+[ext_resource type="Texture2D" uid="uid://ky8poe5qwkep" path="res://player/animations/player_walking/Armature_animtion0_33.png" id="96_jls8y"]
+[ext_resource type="Texture2D" uid="uid://bnreli376cwf2" path="res://player/animations/player_walking/Armature_animtion0_34.png" id="97_2iwf0"]
+[ext_resource type="Texture2D" uid="uid://bbqlo5xia5n0m" path="res://player/animations/player_walking/Armature_animtion0_35.png" id="98_4h4y1"]
+[ext_resource type="Texture2D" uid="uid://mqjjqexeth3t" path="res://player/animations/player_walking/Armature_animtion0_36.png" id="99_itksh"]
+[ext_resource type="Texture2D" uid="uid://cpq0hvam6qc7n" path="res://player/animations/player_walking/Armature_animtion0_37.png" id="100_e80jd"]
+[ext_resource type="Texture2D" uid="uid://eek8e0lcbx60" path="res://player/animations/player_walking/Armature_animtion0_38.png" id="101_5qf32"]
+[ext_resource type="Texture2D" uid="uid://bve4a47nbn835" path="res://player/animations/player_walking/Armature_animtion0_39.png" id="102_1sgi5"]
+[ext_resource type="Texture2D" uid="uid://c01aw5pli3pqm" path="res://player/animations/player_walking/Armature_animtion0_40.png" id="103_fyhfp"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_27epi"]
+load_path = "res://.godot/imported/beewalking_anim0000.png-86138bc4097c6b89c227450fffffec26.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_84ti5"]
+load_path = "res://.godot/imported/beewalking_anim0001.png-84603e3d90ee333d41a50710b7751c83.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_afj6a"]
+load_path = "res://.godot/imported/beewalking_anim0002.png-8158a4a39c28e1ee63f59e38e91e6c25.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cji5y"]
+load_path = "res://.godot/imported/beewalking_anim0003.png-5ebb2783001ef313b0277820a909ebdf.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_blnfk"]
+load_path = "res://.godot/imported/beewalking_anim0004.png-4d63f099417182d0d0070516709d6144.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qabq5"]
+load_path = "res://.godot/imported/beewalking_anim0005.png-4366402dc4f246f1708b8c1f2c6712be.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_bqny8"]
+load_path = "res://.godot/imported/beewalking_anim0006.png-b604ba014dc671ecb71295016bc4e978.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mgg3w"]
+load_path = "res://.godot/imported/beewalking_anim0007.png-d74d2cff9192606120ae954ab2145cf8.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kpppk"]
+load_path = "res://.godot/imported/beewalking_anim0008.png-5c010bea8170d7e185c1b5306d0bbd7d.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_sm57i"]
+load_path = "res://.godot/imported/beewalking_anim0009.png-b8f8220c0883be1be7cee4127d96659a.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xdlf2"]
+load_path = "res://.godot/imported/beewalking_anim0010.png-f25273da8cce13b58526e4c048f09a11.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_e2ifm"]
+load_path = "res://.godot/imported/beewalking_anim0011.png-85a6a5f6169950003bd649e412240991.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1vqve"]
+load_path = "res://.godot/imported/beewalking_anim0012.png-9a2da4d29f272c43bc0e30f47cac7094.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xfjxt"]
+load_path = "res://.godot/imported/beewalking_anim0013.png-9a82a80b98654bb80dfc2045a20d631d.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_i5kac"]
+load_path = "res://.godot/imported/beewalking_anim0014.png-f1165939c09dc7bfd8901ad42985511f.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qycqj"]
+load_path = "res://.godot/imported/beewalking_anim0015.png-ab2710eb7c3abad66cecf24f8394a713.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_24r77"]
+load_path = "res://.godot/imported/beewalking_anim0016.png-e87f6760445b6e8502eb72badc6afc0d.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_07ay5"]
+load_path = "res://.godot/imported/beewalking_anim0017.png-4ced272f8ff0014eba16102fd8ad75b4.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_onyu1"]
+load_path = "res://.godot/imported/beewalking_anim0018.png-9f8a13bc1c868db5c17d18c2d6ddb7ea.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2cdbf"]
+load_path = "res://.godot/imported/beewalking_anim0019.png-27c11c392fd8aa27bae4d99f94a6b174.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ksomn"]
+load_path = "res://.godot/imported/beewalking_anim0020.png-ba3d1831e54bd1a2a7b8c169f25d7eda.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_we1n3"]
+load_path = "res://.godot/imported/beewalking_anim0021.png-3ea7ba5970e00bafa0e80162ff38ce3c.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1lbfo"]
+load_path = "res://.godot/imported/beewalking_anim0022.png-d8e51a36928e943ed1cc3a9a9b5bc706.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_53r4w"]
+load_path = "res://.godot/imported/beewalking_anim0023.png-baec24d78bee8a0782c12103a5cdbee0.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_36yat"]
+load_path = "res://.godot/imported/beewalking_anim0024.png-2b91cda2b97138de9f6c6e020b0ec7b4.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_aybtq"]
+load_path = "res://.godot/imported/beewalking_anim0025.png-cc590e311d2db10943f40eba6e5cc9ff.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wy8pi"]
+load_path = "res://.godot/imported/beewalking_anim0026.png-d4d9567f9d9e4f03c571a781f2ec00a7.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_eav3a"]
+load_path = "res://.godot/imported/beewalking_anim0027.png-cfa1c84d6483fbae7c471c17cb16f674.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_t8j6b"]
+load_path = "res://.godot/imported/beewalking_anim0028.png-93ed4134f4a2f32e95ac22653668097e.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yoxdq"]
+load_path = "res://.godot/imported/beewalking_anim0029.png-f2d1046c02f503a7619e0805fd5b77d1.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_difmb"]
+load_path = "res://.godot/imported/beewalking_anim0030.png-81f8d81d044fa6b05ed6996c4c0b8543.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_aefqw"]
+load_path = "res://.godot/imported/beewalking_anim0031.png-44e54244f4653731264217b00f72995a.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_w2coj"]
+load_path = "res://.godot/imported/beewalking_anim0032.png-79dcf1f773582c56b9689cc50a0ffc39.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6osir"]
+load_path = "res://.godot/imported/beewalking_anim0033.png-fef6a62eb48726d8b376f4e944245718.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fo62r"]
+load_path = "res://.godot/imported/beewalking_anim0034.png-cdb7230e4e6e69dc294035f847687fa0.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_oc1r7"]
+load_path = "res://.godot/imported/beewalking_anim0035.png-11cc9c1ce53e0a2087e603ace22cdcea.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pd6lf"]
+load_path = "res://.godot/imported/beewalking_anim0036.png-f7c5c9607e677145fd62218163dd5449.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_welc4"]
+load_path = "res://.godot/imported/beewalking_anim0037.png-9a4f81c049cb69a82aca69eca22d3ad1.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_h22a3"]
+load_path = "res://.godot/imported/beewalking_anim0038.png-8f297165b3920facd7ea00af04f44043.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o6aky"]
+load_path = "res://.godot/imported/beewalking_anim0039.png-70989e2fac43f2ae06007be6598db41b.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_c7mby"]
+load_path = "res://.godot/imported/beewalking_anim0040.png-f2a5c6030812f13ff9233109c72d8c93.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cemgs"]
+load_path = "res://.godot/imported/beewalking_anim0041.png-10bd270f7d8f83d342699b4c12cc68fc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ros5g"]
+load_path = "res://.godot/imported/beewalking_anim0042.png-c0092a7ad81af0d97e26c369089e6755.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hq6m0"]
+load_path = "res://.godot/imported/beewalking_anim0043.png-ad0c3557b91158a2530ca610c9b14d2f.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_q1583"]
+load_path = "res://.godot/imported/beewalking_anim0044.png-daeb3f45cca65344796590128e74876a.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pslnn"]
+load_path = "res://.godot/imported/beewalking_anim0045.png-901de1d94a58a9310da8057446ef934d.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1qwah"]
+load_path = "res://.godot/imported/beewalking_anim0046.png-16f3813b5af48e7fbf89984d3a5f3e35.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2wche"]
+load_path = "res://.godot/imported/beewalking_anim0047.png-6234a89b47bf76e44ea3b7b2a5a77784.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nl87q"]
+load_path = "res://.godot/imported/beewalking_anim0048.png-3bf4383245eb63b0f42e974292dbb329.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jls8y"]
+load_path = "res://.godot/imported/beewalking_anim0049.png-2e192d59ecdde7d7d0421e9bb395eaa9.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2iwf0"]
+load_path = "res://.godot/imported/beewalking_anim0050.png-ddcb0e1ddf160ab57e4ea9ee683b7148.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4h4y1"]
+load_path = "res://.godot/imported/beewalking_anim0051.png-6ca113a00c92bc2b43767656369820c9.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_itksh"]
+load_path = "res://.godot/imported/beewalking_anim0052.png-82f3cc481c5643a6c80e771c0ff8f20c.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_e80jd"]
+load_path = "res://.godot/imported/beewalking_anim0053.png-cbede73dbe6d2ae9775ed38c08984ba5.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5qf32"]
+load_path = "res://.godot/imported/beewalking_anim0054.png-12292a23770dc7aeebac8fefda8fd8cb.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1sgi5"]
+load_path = "res://.godot/imported/beewalking_anim0055.png-06b8c19e7159b0a6b123f9df87820389.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fyhfp"]
+load_path = "res://.godot/imported/beewalking_anim0056.png-5009bd21570780c86e7a7bfff627fbe9.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rgee4"]
+load_path = "res://.godot/imported/beewalking_anim0057.png-b0bd3a56ac4e87e855a4001fd2c00504.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_000wm"]
+load_path = "res://.godot/imported/beewalking_anim0058.png-6ab0b02a5b170bc4a64950a75f7c16f9.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gusmc"]
+load_path = "res://.godot/imported/beewalking_anim0059.png-68948df93f5b25d30e4a9470349b0886.ctex"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ufryg"]
+animations = [{
+"frames": [],
+"loop": 2,
+"name": &"idle",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("63_24r77")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_07ay5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_onyu1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_2cdbf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_ksomn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_we1n3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_1lbfo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_53r4w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_36yat")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_aybtq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_wy8pi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_eav3a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_t8j6b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_yoxdq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_difmb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_aefqw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_w2coj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_6osir")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_fo62r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_oc1r7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("83_pd6lf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_welc4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_h22a3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_o6aky")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_c7mby")
+}, {
+"duration": 1.0,
+"texture": ExtResource("88_cemgs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89_ros5g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_hq6m0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_q1583")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_pslnn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("93_1qwah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_2wche")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_nl87q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_jls8y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_2iwf0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_4h4y1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_itksh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_e80jd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_5qf32")
+}, {
+"duration": 1.0,
+"texture": ExtResource("102_1sgi5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_fyhfp")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_27epi")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_84ti5")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_afj6a")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_cji5y")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_blnfk")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_qabq5")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_bqny8")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_mgg3w")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_kpppk")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_sm57i")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_xdlf2")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_e2ifm")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_1vqve")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_xfjxt")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_i5kac")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_qycqj")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_24r77")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_07ay5")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_onyu1")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_2cdbf")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_ksomn")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_we1n3")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_1lbfo")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_53r4w")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_36yat")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_aybtq")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_wy8pi")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_eav3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_t8j6b")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_yoxdq")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_difmb")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_aefqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_w2coj")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_6osir")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_fo62r")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_oc1r7")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_pd6lf")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_welc4")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_h22a3")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_o6aky")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_c7mby")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_cemgs")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_ros5g")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_hq6m0")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_q1583")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_pslnn")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_1qwah")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_2wche")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_nl87q")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_jls8y")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_2iwf0")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_4h4y1")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_itksh")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_e80jd")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_5qf32")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_1sgi5")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_fyhfp")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_rgee4")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_000wm")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_gusmc")
+}],
+"loop": 1,
+"name": &"walk_old",
+"speed": 30.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hswkw"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1510979019]
+texture_filter = 1
+scale = Vector2(0.3, 0.3)
+motion_mode = 1
+script = ExtResource("1_xhfnw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=747784587]
+position = Vector2(-10.431706, -40.000008)
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_ufryg")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=957325445]
+position = Vector2(-6.666667, 73.33333)
+scale = Vector2(5, 5)
+shape = SubResource("CircleShape2D_hswkw")

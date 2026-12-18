@@ -50,6 +50,9 @@ size = Vector2(205.5, 138)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
 size = Vector2(80, 80)
 
+[sub_resource type="LabelSettings" id="LabelSettings_jyddk"]
+font_size = 28
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_tufg1"]
 animations = [{
 "frames": [{
@@ -210,12 +213,6 @@ texture = ExtResource("10_agqkr")
 [node name="Queen_input" type="Area2D" parent="." unique_id=243477730]
 position = Vector2(29, 54.5)
 
-[node name="Polygon2D" type="Polygon2D" parent="Queen_input" unique_id=671080978]
-visible = false
-position = Vector2(-51, -73)
-color = Color(0.41215247, 0.41215247, 0.41215247, 1)
-polygon = PackedVector2Array(-402, 455, -408, 728, -254, 638, -256, 356)
-
 [node name="QueenLabelEnterPrompt" type="Label" parent="Queen_input" unique_id=1719264001]
 offset_left = -475.0
 offset_top = 483.0
@@ -235,24 +232,26 @@ shape = SubResource("RectangleShape2D_tufg1")
 position = Vector2(207, 800)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitPortal" unique_id=872148480]
+position = Vector2(1253, 453)
 shape = SubResource("RectangleShape2D_exit")
 
-[node name="Prompt" type="Label" parent="ExitPortal" unique_id=651546159]
+[node name="PromptExit" type="Label" parent="ExitPortal" unique_id=651546159]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -75.0
-offset_top = -65.0
-offset_right = 75.0
-offset_bottom = -35.0
+offset_left = 1169.0
+offset_top = 513.0
+offset_right = 1327.0
+offset_bottom = 552.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 18
 text = "Exit Hive [E]"
+label_settings = SubResource("LabelSettings_jyddk")
 horizontal_alignment = 1
 
 [node name="MoveUi" parent="." unique_id=214848001 instance=ExtResource("3_move_ui")]
@@ -357,11 +356,12 @@ offset_right = 302.85718
 offset_bottom = -78.57141
 
 [node name="Barricade1" type="StaticBody2D" parent="." unique_id=951958183]
+visible = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Barricade1" unique_id=1416702266]
 build_mode = 1
-polygon = PackedVector2Array(934, 1267, 1894, 1251, 1842, 1166, 1826, 1083, 1761, 1039, 1531, 1048, 1526, 948, 1434, 948, 1388, 976, 1331, 809, 1173, 797, 1113, 792, 1040, 793, 957, 799, 894, 809, 846, 808, 685, 870, 654, 1015, 781, 1044, 859, 1026, 978, 992, 1048, 1046, 1061, 1067, 1100, 1093, 1121, 1132, 1074, 1173, 929, 1145)
+polygon = PackedVector2Array(934, 1267, 1340, 1321, 1510, 1322, 1894, 1251, 1842, 1166, 1826, 1083, 1761, 1039, 1531, 1048, 1526, 948, 1434, 948, 1388, 976, 1331, 809, 1173, 797, 1113, 792, 1040, 793, 957, 799, 894, 809, 846, 808, 685, 870, 654, 1015, 781, 1044, 859, 1026, 978, 992, 1048, 1046, 1061, 1067, 1100, 1093, 1121, 1132, 1074, 1173, 929, 1145)
 
 [node name="Player" parent="." unique_id=1510979019 instance=ExtResource("4_player")]
 position = Vector2(1032, 859.00006)
-scale = Vector2(0.7, 0.7)
+scale = Vector2(1, 1)

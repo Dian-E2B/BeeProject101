@@ -69,12 +69,12 @@ func _ready() -> void:
 			}
 		""")
 
-	store.interacted.connect(_open_market)
-	store.player_left.connect(_close_market_if_open)
+	#store.interacted.connect(_open_market)
+	#store.player_left.connect(_close_market_if_open)
 	hive.interacted.connect(_enter_hive)
-	market.sell_requested.connect(_sell_all)
-	market.buy_requested.connect(_buy_seed)
-	market.closed.connect(func(): player.set_physics_process(true))
+	#market.sell_requested.connect(_sell_all)
+	#market.buy_requested.connect(_buy_seed)
+	#market.closed.connect(func(): player.set_physics_process(true))
 	$MoveUi.inventory_pressed.connect(_toggle_inventory)
 	$MoveUi.dev_reset_requested.connect(_reset_dev_data)
 	inventory.seed_selected.connect(_on_inventory_seed_selected)
